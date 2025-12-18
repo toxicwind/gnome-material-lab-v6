@@ -1,1 +1,120 @@
+# ======================================
+# GNOME Material Lab v6 — .gitignore
+# ======================================
+
+# Secrets & Credentials
 do_root
+*.pass
+*.secret
+.env
+.env.local
+.env.*.local
+credentials.json
+token.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+.vim/
+.neovim/
+*.code-workspace
+
+# OS
+.Thumbs.db
+.AppleDouble
+.LSOverride
+*.bak
+*.tmp
+*~
+
+# Logs & Traces
+*.log
+*.scap
+sysdig_*.capture
+traces/
+*.trace
+
+# Runtime State
+__pycache__/
+*.pyc
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Local Development
+local/
+tmp/
+temp/
+test_output/
+*.local
+
+# Git
+.git/
+.gitmodules
+
+# Node (if ever needed)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Distribution
+dist/
+build/
+*.tar.gz
+*.zip
+
+# Snapshots (auto-generated)
+snapshots/
+ghost_peek_*.png
+
+# Config Backups
+*.backup
+*.bak
+*.orig
+
+# Wayland/Display Session
+session.log
+compositor.log
+
+# Exclude only do_root — keep everything else
+!/addons/
+!/scripts/
+!/boot/
+!/templates/
+!/packs/
+!/library/
+!/lab_state/
