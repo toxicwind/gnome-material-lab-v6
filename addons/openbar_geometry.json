@@ -1,0 +1,16 @@
+{
+  "pack_id": "openbar_geometry",
+  "pack_name": "OpenBar — Geometry",
+  "description": "Set geometry-related dconf keys for OpenBar (height, vpad, margin).",
+  "steps": [
+    {
+      "name": "Geometry: height/vpad/margin",
+      "type": "dconf_dir",
+      "apply": [
+        "dconf write /org/gnome/shell/extensions/openbar/height 38.0",
+        "dconf write /org/gnome/shell/extensions/openbar/vpad 2.0",
+        "dconf write /org/gnome/shell/extensions/openbar/margin 0.0"
+      ]
+    }
+  ]
+}

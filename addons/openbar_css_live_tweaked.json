@@ -1,0 +1,12 @@
+{
+  "pack_id": "openbar_css_live_tweaked",
+  "pack_name": "OpenBar — Live CSS (Tweaked)",
+  "description": "Live CSS polish matching the tweaked material surface (bolder border, blur).",
+  "steps": [
+    {
+      "name": "Live CSS Polish (Tweaked)",
+      "type": "css_live",
+      "css": "#panel { border-bottom: 2px solid rgba(255,255,255,0.55); box-shadow: none; backdrop-filter: blur(6px) saturate(120%); transition: background-color 240ms ease, transform 240ms ease; } #panel .panel-button { padding: 0 12px; transition: transform 160ms ease; } #panel .panel-button:hover { transform: translateY(-2px); }"
+    }
+  ]
+}

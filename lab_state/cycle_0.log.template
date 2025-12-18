@@ -1,0 +1,21 @@
+--- GNOME Material Lab: Cycle 0 Log Template ---
+timestamp: {{TIMESTAMP}}
+user: {{USER}}
+host: {{HOSTNAME}}
+payload: addons/openbar_ultimate_hybrid.json
+
+actions:
+- install-boot: attempted (record stdout/stderr)
+- apply: addons/openbar_ultimate_hybrid.json (record each step success/fail)
+
+observations:
+- DBus eval success: {{EVAL_OK_FALSE}}
+- dconf writes succeeded: {{DCONF_OK_FALSE}}
+- gnome-extension enable state: {{EXT_STATE}}
+- screenshots: {{SNAPSHOT_PATH_OR_ERROR}}
+
+notes:
+- changes persisted to: ~/.config/tahoe/ (boot.js / live.css)
+- additional manual steps: (if any)
+
+-- end

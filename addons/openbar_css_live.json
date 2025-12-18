@@ -1,0 +1,12 @@
+{
+  "pack_id": "openbar_css_live",
+  "pack_name": "OpenBar — Live CSS",
+  "description": "Live CSS polish for the OpenBar baseline (low-contrast bottom border and padding).",
+  "steps": [
+    {
+      "name": "Live CSS Polish (OpenBar)",
+      "type": "css_live",
+      "css": "#panel { border-bottom: 1px solid rgba(255,255,255,0.08); box-shadow: none; } #panel .panel-button { padding: 0 10px; }"
+    }
+  ]
+}

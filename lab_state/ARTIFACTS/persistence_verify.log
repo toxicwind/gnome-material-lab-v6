@@ -1,0 +1,26 @@
+total 28
+drwxr-xr-x 1 toxic toxic   30 Dec 17 12:53 .
+drwx------ 1 toxic toxic 3432 Dec 17 12:53 ..
+-rw-r--r-- 1 toxic toxic  737 Dec 17 12:53 boot.js
+-rw-r--r-- 1 toxic toxic  118 Dec 17 12:53 live.css
+---
+
+// Persisted payload
+Main.panel.add_style_class_name('lab-ultimate-active'); Main.notify('Material Lab', 'Ultimate configuration applied');
+
+// Persisted payload
+(async function(){
+try{
+    const GLib = imports.gi.GLib;
+    const Gio = imports.gi.Gio;
+    let path = GLib.get_home_dir() + '/.config/tahoe/live.css';
+    let file = Gio.File.new_for_path(path);
+    if (!file.query_exists(null)) return;
+    let [success, content] = file.load_contents(null);
+    if (!success) return;
+    // The extension bootloader should perform a proper injection; we add a safe class fallback
+    if (imports.ui && imports.ui.main && imports.ui.main.panel) imports.ui.main.panel.add_style_class_name('lab-ultimate-active');
+}catch(e){print(e)}
+})();
+---
+#panel { border-bottom: 2px solid rgba(255,255,255,0.6); box-shadow: none; } #panel .panel-button { padding: 0 12px; }

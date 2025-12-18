@@ -1,0 +1,11 @@
+=== CSS persistence VERIFIED ===
+-rw-r--r-- 1 toxic toxic 118 Dec 17 13:09 /home/toxic/.config/tahoe/live.css
+=== Content ===
+#panel { border-bottom: 2px solid rgba(255,255,255,0.6); box-shadow: none; } #panel .panel-button { padding: 0 12px; }
+=== Boot.js ===
+22 /home/toxic/.config/tahoe/boot.js
+// Fresh boot payload
+
+// Persisted payload
+Main.panel.add_style_class_name('lab-ultimate-active'); Main.notify('Material Lab', 'Ultimate configuration applied');
+

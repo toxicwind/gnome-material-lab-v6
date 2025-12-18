@@ -1,0 +1,20 @@
+{
+  "pack_id": "003_tahoe_diamond",
+  "pack_name": "Tahoe Diamond Cut (High-Vis Bezel)",
+  "defaults": { "reload_extensions": ["openbar@neuromorph"] },
+  "steps": [
+    {
+      "name": "Diamond Geometry",
+      "type": "dconf_dir",
+      "apply": [
+        "dconf write /org/gnome/shell/extensions/openbar/height 38.0",
+        "dconf write /org/gnome/shell/extensions/openbar/margin 0.0",
+        "dconf write /org/gnome/shell/extensions/openbar/bartype \"'Mainland'\"",
+        "dconf write /org/gnome/shell/extensions/openbar/bordertype \"'solid'\"",
+        "dconf write /org/gnome/shell/extensions/openbar/bwidth 2.0",
+        "dconf write /org/gnome/shell/extensions/openbar/balpha 0.6",
+        "dconf write /org/gnome/shell/extensions/openbar/bcolor \"['1.0','1.0','1.0']\""
+      ]
+    }
+  ]
+}

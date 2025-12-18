@@ -1,0 +1,15 @@
+{
+  "pack_id": "999_firefox_reset",
+  "pack_name": "Emergency Firefox Theme Reset",
+  "defaults": {},
+  "steps": [
+    {
+      "name": "Nuke chrome/userChrome.css",
+      "type": "shell_exec",
+      "apply": [
+        "rm -rf $HOME/.mozilla/firefox/*.default*/chrome/*",
+        "rm -rf $HOME/.mozilla/firefox/*.default-release/chrome/*"
+      ]
+    }
+  ]
+}

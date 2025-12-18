@@ -1,0 +1,12 @@
+{
+  "pack_id": "openbar_runtime_js",
+  "pack_name": "OpenBar — Runtime JS",
+  "description": "Small runtime JS tweak: add a style class and lightweight notification.",
+  "steps": [
+    {
+      "name": "JS: add panel class + notify",
+      "type": "js_eval",
+      "js_payload": "Main.panel.add_style_class_name('lab-ultimate-active'); Main.notify('Material Lab', 'OpenBar baseline applied');"
+    }
+  ]
+}

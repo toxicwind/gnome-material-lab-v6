@@ -1,0 +1,9 @@
+=== Current state ===
+true
+=== Already enabled; test js_eval again ===
+╭────────────────────────────────────────────────────────────────────────╮
+│ GNOME MATERIAL LAB v6.1 - SINGULARITY ENGINE                           │
+╰────────────────────────────────────────────────────────────────────────╯
+📁 Root: /home/toxic/gnome-material-lab-v6
+🔧 Boot UUID: tahoe-boot@material-lab
+❌ Eval Failed: 

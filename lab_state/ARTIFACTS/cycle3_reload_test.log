@@ -1,0 +1,30 @@
+   Set /org/gnome/shell/extensions/openbar/corner-radius = false
+   Set /org/gnome/shell/extensions/openbar/shadow = false
+• 👉 Phase 4: Runtime Enhancements (JS God Mode)
+⚠️ Eval blocked or failed (output: ''). Persisting to boot.js.
+• JS payload already present in boot.js
+• JS payload already present in boot.js
+• 👉 Phase 5: Live CSS Polish (Instant Apply)
+• inject_css: writing 118 bytes to /home/toxic/.config/tahoe/live.css
+• Wrote live CSS to /home/toxic/.config/tahoe/live.css (118 bytes 
+verified)
+• JS payload already present in boot.js
+• JS payload already present in boot.js
+╭────────────────────────────────────────────────────────────────────────╮
+│ INSTALLING BOOTLOADER EXTENSION                                        │
+╰────────────────────────────────────────────────────────────────────────╯
+• Installed to: 
+/home/toxic/.local/share/gnome-shell/extensions/tahoe-boot@material-lab
+⚠️ Extension installed but not yet visible to gnome-extensions.
+💡 Workaround: Press Alt+F2, type 'r', then try: gnome-extensions enable 
+tahoe-boot@material-lab
+💡 Or wait for gnome-shell to reload and re-run: python3 lab.py 
+install-boot
+compositor doesn't support the screen capture protocol
+• 📸 Ghost snapshot saved to: 
+/home/toxic/gnome-material-lab-v6/snapshots/ghost_peek_20251217_133725.png
+⟳ ⟳ Cycling openbar@neuromorph...
+•   [Stage 1] Disabling openbar@neuromorph...
+•   [Stage 2] Enabling openbar@neuromorph...
+⚠️   [Stage 3 Fallback] Toggling all user extensions...
+⚠️ ⚠️ openbar@neuromorph still not LIVE after fallback (state=-1). Skipping.

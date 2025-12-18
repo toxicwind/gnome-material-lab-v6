@@ -1,0 +1,53 @@
+=== Check extension.js syntax ===
+
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+
+export default class TahoeBoot extends Extension {
+    enable() { this._runPayload(); }
+    disable() { }
+    _runPayload() {
+        try {
+            let path = GLib.get_home_dir() + '/.config/tahoe/boot.js';
+            let file = Gio.File.new_for_path(path);
+            if (!file.query_exists(null)) return;
+            let [success, content] = file.load_contents(null);
+            if (!success) return;
+            let decoder = new TextDecoder('utf-8');
+            let js = decoder.decode(content);
+            let f = new Function('return (async () => { ' + js + ' })();');
+            f().catch(logError);
+            console.log('[Tahoe] Bootloader payload executed.');
+        } catch (e) {
+            console.error('[Tahoe] Bootloader failed: ' + e);
+        }
+    }
+}
+=== Check for js errors ===
+  File "/home/toxic/.local/share/gnome-shell/extensions/tahoe-boot@material-lab/extension.js", line 2
+    import GLib from 'gi://GLib';
+                ^^^^
+SyntaxError: invalid syntax
+N/A: not Python
+=== Recent shell journal ===
+                                                       #1   7ffcdcefe380 I   file:///home/toxic/.local/share/gnome-shell/extensions/Vitals@CoreCoding.com/extension.js:423 (339b13dc3e70 @ 259)
+                                                       #2   7ffcdcefe450 I   file:///home/toxic/.local/share/gnome-shell/extensions/Vitals@CoreCoding.com/extension.js:618 (339b13dd71a0 @ 855)
+                                                       #3   7ffcdcefe4a0 I   file:///home/toxic/.local/share/gnome-shell/extensions/Vitals@CoreCoding.com/sensors.js:712 (339b13ddf8d0 @ 16)
+                                                       #4   7ffcdcefe5d0 b   file:///home/toxic/.local/share/gnome-shell/extensions/Vitals@CoreCoding.com/sensors.js:706 (339b13ddf880 @ 359)
+                                                       #5   55f1ec55cd58 i   file:///home/toxic/.local/share/gnome-shell/extensions/Vitals@CoreCoding.com/sensors.js:619 (339b13ddf560 @ 4238)
+                                                       #6   7ffcdcefefe0 b   file:///home/toxic/.local/share/gnome-shell/extensions/Vitals@CoreCoding.com/sensors.js:523 (339b13ddf4c0 @ 82)
+Dec 17 13:03:51 awrawrawr-nobara-pc gnome-shell[4667]: loading user theme: /home/toxic/.themes/MacTahoe-Dark/gnome-shell/gnome-shell.css
+Dec 17 13:05:45 awrawrawr-nobara-pc systemd[1770]: Started dbus-:1.2-org.gnome.Shell.Extensions@28.service.
+Dec 17 13:05:45 awrawrawr-nobara-pc org.gnome.Shell.Extensions[86064]: Unknown key gtk-modules in /etc/xdg/gtk-4.0/settings.ini
+Dec 17 13:05:45 awrawrawr-nobara-pc org.gnome.Shell.Extensions[86064]: Using GtkSettings:gtk-application-prefer-dark-theme with libadwaita is unsupported. Please use AdwStyleManager:color-scheme instead.
+Dec 17 13:06:04 awrawrawr-nobara-pc systemd[1770]: Started dbus-:1.2-org.gnome.Shell.Extensions@29.service.
+Dec 17 13:06:04 awrawrawr-nobara-pc org.gnome.Shell.Extensions[86250]: Unknown key gtk-modules in /etc/xdg/gtk-4.0/settings.ini
+Dec 17 13:06:04 awrawrawr-nobara-pc org.gnome.Shell.Extensions[86250]: Using GtkSettings:gtk-application-prefer-dark-theme with libadwaita is unsupported. Please use AdwStyleManager:color-scheme instead.
+Dec 17 13:06:19 awrawrawr-nobara-pc gnome-shell[4667]: loading user theme: /home/toxic/.themes/MacTahoe-Dark/gnome-shell/gnome-shell.css
+Dec 17 13:06:20 awrawrawr-nobara-pc systemd[1770]: Started dbus-:1.2-org.gnome.Shell.Extensions@30.service.
+Dec 17 13:06:20 awrawrawr-nobara-pc org.gnome.Shell.Extensions[86410]: Unknown key gtk-modules in /etc/xdg/gtk-4.0/settings.ini
+Dec 17 13:06:20 awrawrawr-nobara-pc org.gnome.Shell.Extensions[86410]: Using GtkSettings:gtk-application-prefer-dark-theme with libadwaita is unsupported. Please use AdwStyleManager:color-scheme instead.
+Dec 17 13:06:27 awrawrawr-nobara-pc systemd[1770]: Started dbus-:1.2-org.gnome.Shell.Extensions@31.service.
+Dec 17 13:06:27 awrawrawr-nobara-pc org.gnome.Shell.Extensions[86474]: Unknown key gtk-modules in /etc/xdg/gtk-4.0/settings.ini
+Dec 17 13:06:27 awrawrawr-nobara-pc org.gnome.Shell.Extensions[86474]: Using GtkSettings:gtk-application-prefer-dark-theme with libadwaita is unsupported. Please use AdwStyleManager:color-scheme instead.
