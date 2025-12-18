@@ -1,0 +1,21 @@
+{
+  "id": "bezel.minimal",
+  "type": "dconf",
+  "name": "Bezel — Minimal",
+  "description": "Minimal border: 2px solid white, high alpha, sharp corners (standard)",
+  "applies_on": "startup",
+  "version": "1.0",
+  "conflicts_with": ["bezel.subtle", "bezel.neon"],
+  "requires": ["openbar@neuromorph"],
+  "safe_to_stack_with": ["geometry.*", "surface.*", "theme.*", "runtime.*"],
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "bordertype": "'solid'",
+      "bwidth": "2.0",
+      "balpha": "0.6",
+      "bcolor": "['1.0', '1.0', '1.0']",
+      "corner-radius": "false",
+      "shadow": "false"
+    }
+  }
+}

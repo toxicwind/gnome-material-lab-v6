@@ -1,358 +1,316 @@
-# 🎨 GNOME Material Lab v6
+# 🎨 GNOME Material Lab v6.3
 
-> **High-performance UI toolkit for GNOME Shell 45+ — Apply, persist, and iterate on system themes with surgical precision.**
+> **Modern GNOME Shell theming engine with modular, composable addons**
 
-[![GitHub](https://img.shields.io/badge/GitHub-toxicwind%2Fgnome--material--lab--v6-informational?style=flat-square&logo=github)](https://github.com/toxicwind/gnome-material-lab-v6)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-[![Python 3.8+](https://img.shields.io/badge/Python-3.8+-blue?style=flat-square&logo=python)](https://www.python.org/)
-[![GNOME Shell 45+](https://img.shields.io/badge/GNOME%20Shell-45+-darkred?style=flat-square)](https://gitlab.gnome.org/GNOME/gnome-shell)
-
----
-
-## ✨ Features
-
-- **🚀 Live Configuration**: Apply dconf settings, CSS, and JS payloads in real-time
-- **💾 Persistent Bootloader**: Auto-load themes across shell restarts via ESM extension
-- **🎯 Modular Addons**: 17+ standalone JSON packs — mix-and-match geometry, colors, CSS, JS
-- **🌐 Wayland-Ready**: Proper screenshot fallback (DBus → grim), Wayland-native support
-- **⚡ Hybrid Architecture**: dconf + DBus Eval + Extension persistence
-- **📊 Tracing & Permissions**: Auto-fix root-owned files with sysdig integration
-- **🔧 Non-Destructive**: Dry-run mode, rollback support, comprehensive error handling
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GNOME: 45-50](https://img.shields.io/badge/GNOME-45--50-blue.svg)](https://www.gnome.org)
+[![Python: 3.8+](https://img.shields.io/badge/Python-3.8+-green.svg)](https://python.org)
+[![GitHub: toxicwind/gnome-material-lab-v6](https://img.shields.io/badge/GitHub-Private%20Repo-lightgrey.svg)](https://github.com/toxicwind/gnome-material-lab-v6)
 
 ---
 
-## 🎬 Quick Start
+## ✨ What It Does
 
-### Prerequisites
+Material Lab applies **modular, mix-and-match theme addons** to GNOME Shell. Choose from 15+ standalone JSON addons to:
 
+- 🎯 **Customize geometry** (height, padding, margins)
+- 🎨 **Pick a surface aesthetic** (colors, gradients, opacity)
+- 🔲 **Configure borders** (style, color, radius, shadow)
+- 🖼️ **Select CSS themes** (flat, glass, neon, refined)
+- ⚡ **Run custom JS** on bootloader enable
+- 🧩 **Compose your own stacks** (no conflicts, full transparency)
+
+Everything **persists across logout/login** via a bootloader extension + dconf.
+
+---
+
+## 🚀 Quick Start
+
+### 1. Install Dependencies
 ```bash
-# Install system dependencies
 sudo ./scripts/install_system_deps.sh
-
-# Or manually (Fedora/RHEL):
-sudo dnf install -y python3-gobject gtk3 xdg-desktop-portal xdg-desktop-portal-gnome \
-  gnome-extensions gnome-screenshot grim slurp ImageMagick
 ```
 
-### Basic Usage
-
+### 2. Install Bootloader
 ```bash
-# Install bootloader extension (enables persistence)
-./lab.py install-boot
-
-# Apply a standalone addon
-./lab.py apply --yolo addons/openbar_geometry.json
-
-# Preview changes (dry-run)
-./lab.py apply addons/openbar_material_surface.json --dry
-
-# Unlock unsafe-mode for full JS eval
-./lab.py unlock
-
-# Eval arbitrary JS into running shell
-./lab.py eval "Main.notify('Hello', 'GNOME Material Lab')" --save
+python3 lab.py install-boot
 ```
 
-### Using `do_root` for Privileged Operations
-
+### 3. Apply a Recommended Stack
 ```bash
-# Run with automatic sudo + sysdig tracing + permission fixing
-bash do_root ./lab.py apply --yolo addons/openbar_diamond_bezel.json
+# OpenBar Premium (large geometry + modern theme)
+python3 lab.py apply \
+  addons/geometry.large.json \
+  addons/surface.horizontal_cool.json \
+  addons/bezel.subtle.json \
+  addons/theme.bold_cyan.json \
+  addons/runtime.core_init.json
+```
 
-# Logs saved to: ~/.local/share/do_root_logs/
+### 4. Logout & Log Back In
+Changes persist automatically! ✅
+
+---
+
+## 📋 Available Addons
+
+### **Geometry** (choose one)
+- `geometry.standard` — 38px height, 2px padding, 0px margin
+- `geometry.large` — 42px height, 4px padding, 2px margin _(tweaked, spacious)_
+
+### **Surface** (choose one)
+- `surface.vertical_neutral` — Neutral dark grays, vertical gradient
+- `surface.horizontal_cool` — Cool blues, horizontal gradient _(tweaked)_
+- `surface.neon` — Deep blacks, vibrant color accents
+
+### **Bezel/Border** (choose one)
+- `bezel.minimal` — 2px solid white border, sharp corners
+- `bezel.subtle` — 1px light gray, rounded corners, soft shadow _(tweaked)_
+- `bezel.neon` — Hot pink/magenta, vibrant shadow
+
+### **CSS Themes** (choose one)
+- `theme.flat_neutral` — Minimal flat design, low-contrast
+- `theme.bold_cyan` — Modern, blur effect, smooth transitions _(tweaked)_
+- `theme.glassmorphism` — Frosted glass, 12px blur, soft shadow
+- `theme.neon_pink_cyan` — Vibrant neon with glowing effects
+- `theme.refined` — Subtle, elegant minimalism
+
+### **Runtime/JS** (optional, can stack)
+- `runtime.core_init` — Marks panel as 'tahoe-active', sends startup notification
+
+### **Utilities** (safe to stack with everything)
+- `css_comprehensive_rounding` — 12px panel radius, 8px buttons, fixes red edges
+
+---
+
+## 🎯 Recommended Stacks
+
+### OpenBar Standard
+Baseline, elegant configuration:
+```bash
+python3 lab.py apply \
+  addons/geometry.standard.json \
+  addons/surface.vertical_neutral.json \
+  addons/bezel.minimal.json \
+  addons/theme.flat_neutral.json \
+  addons/runtime.core_init.json
+```
+
+### OpenBar Premium
+Enhanced, modern configuration:
+```bash
+python3 lab.py apply \
+  addons/geometry.large.json \
+  addons/surface.horizontal_cool.json \
+  addons/bezel.subtle.json \
+  addons/theme.bold_cyan.json \
+  addons/runtime.core_init.json
+```
+
+### Neon Vibes
+Vibrant, energetic aesthetic:
+```bash
+python3 lab.py apply \
+  addons/geometry.large.json \
+  addons/surface.neon.json \
+  addons/bezel.neon.json \
+  addons/theme.neon_pink_cyan.json \
+  addons/runtime.core_init.json
+```
+
+### Glassmorphism Minimal
+Modern glass effect:
+```bash
+python3 lab.py apply \
+  addons/geometry.standard.json \
+  addons/surface.vertical_neutral.json \
+  addons/bezel.minimal.json \
+  addons/theme.glassmorphism.json \
+  addons/runtime.core_init.json
+```
+
+### Premium + Rounding
+Premium stack + comprehensive rounding addon:
+```bash
+python3 lab.py apply \
+  addons/geometry.large.json \
+  addons/surface.horizontal_cool.json \
+  addons/bezel.subtle.json \
+  addons/theme.bold_cyan.json \
+  addons/runtime.core_init.json \
+  addons/css_comprehensive_rounding.json
 ```
 
 ---
 
-## 📦 Available Addons
+## 🛠️ CLI Commands
 
-### OpenBar Baseline (Mix-and-Match)
-- `openbar_geometry.json` — Height, vertical padding, margin
-- `openbar_material_surface.json` — Gradient, colors, alpha
-- `openbar_diamond_bezel.json` — Border style, width, color
-- `openbar_runtime_js.json` — JS class + notification
-- `openbar_css_live.json` — Live CSS polish
+### List Available Addons
+```bash
+python3 lab.py list
+```
 
-### OpenBar Tweaked Variants
-- `openbar_geometry_tweaked.json` — Larger bar (42px height)
-- `openbar_material_surface_tweaked.json` — Horizontal gradient, adjusted colors
-- `openbar_diamond_bezel_tweaked.json` — Subtle borders, rounded corners + shadow
-- `openbar_css_live_tweaked.json` — Backdrop blur, transitions, hover effects
-- `openbar_runtime_js_tweaked.json` — Enhanced JS + notifications
+### Show Recommended Stacks
+```bash
+python3 lab.py stacks
+```
 
-### Premium Themes
-- `openbar_ultimate_hybrid.json` — Full package (geometry + material + bezel + CSS + JS)
-- `openbar_ultimate_hybrid_tweaked.json` — Tweaked full package
+### Apply Addons (with clear caches)
+```bash
+python3 lab.py apply addons/geometry.large.json addons/theme.bold_cyan.json
+```
 
-### CSS Enhancements
-- `css_comprehensive_rounding.json` — Border-radius 12px panel, 8px buttons, fixed red edges
-- `design_refined_openbar.json` — Subtle refinements, low-contrast polish
-- `design_muted_cyan.json` — Restrained cyan accent, minimal borders
-- `design_dark_glass.json` — Translucent glassy header, soft shadow
+### Append Addons (don't clear existing CSS/JS)
+```bash
+python3 lab.py apply addons/css_comprehensive_rounding.json --no-clear
+```
+
+### Install Bootloader Only
+```bash
+python3 lab.py install-boot
+```
 
 ---
 
 ## 🏗️ Architecture
 
+### 3-Phase Lifecycle
+
+#### Phase 1: **dconf Startup** (immediate)
+- Geometry, surface, bezel settings applied via `gsettings set`
+- Survives logout/login automatically
+- No extension reload needed
+
+#### Phase 2: **Extension Enable** (on login)
+- Bootloader extension (`tahoe-boot@material-lab`) auto-enables
+- CSS cached to `~/.config/tahoe/live.css`
+- JS cached to `~/.config/tahoe/boot.js`
+
+#### Phase 3: **Boot Payload Execution** (300ms delay)
+- Extension loads `boot.js` with 300ms delay (lets theme context initialize)
+- CSS loaded via `St.ThemeContext`
+- JS executes in proper ESM context
+- User sees complete themed shell ✅
+
+### File Structure
+
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    GNOME Material Lab v6                      │
-├─────────────────────────────────────────────────────────────┤
-│ lab.py (CLI Engine)                                           │
-│ ├─ install-boot      → Deploy tahoe-boot@material-lab ESM ext │
-│ ├─ apply <pack>      → Load dconf + JS + CSS from JSON addon  │
-│ ├─ eval <script>     → Live JS injection via DBus Eval        │
-│ ├─ css <style>       → Live CSS injection + persist           │
-│ └─ unlock            → Enable gsettings unsafe-mode           │
-├─────────────────────────────────────────────────────────────┤
-│ Bootloader Extension (tahoe-boot@material-lab)               │
-│ ├─ Read ~/.config/tahoe/boot.js at shell startup              │
-│ ├─ Execute persisted JS payloads                             │
-│ └─ Load ~/.config/tahoe/live.css on demand                   │
-├─────────────────────────────────────────────────────────────┤
-│ Persistence Layer                                             │
-│ ├─ dconf writes (gsettings)                                   │
-│ ├─ ~/.config/tahoe/boot.js (persisted JS)                     │
-│ └─ ~/.config/tahoe/live.css (persisted styles)                │
-└─────────────────────────────────────────────────────────────┘
+gnome-material-lab-v6/
+├── lab.py                  # Main CLI (600 lines)
+├── scripts/
+│   ├── install_system_deps.sh
+│   ├── apply_system_changes.sh
+│   └── run_install_with_pkexec.sh
+├── addons/                 # 15 modular JSON addons
+│   ├── _manifest.json      # Registry + conflict matrix
+│   ├── geometry.*.json     # Geometry variants
+│   ├── surface.*.json      # Surface variants
+│   ├── bezel.*.json        # Border variants
+│   ├── theme.*.json        # CSS themes
+│   ├── runtime.*.json      # JS payloads
+│   └── css_*.json          # Utility CSS
+├── boot/                   # Extension source (auto-generated)
+├── templates/              # CSS/JS templates
+├── library/                # Utility modules
+├── README.md               # This file
+└── .gitignore              # Comprehensive exclusions
+
+# Persistence Directories
+~/.local/share/gnome-shell/extensions/tahoe-boot@material-lab/
+  ├── metadata.json         # GNOME 45-50 compatibility
+  └── extension.js          # ESM bootloader
+~/.config/tahoe/
+  ├── boot.js               # Cached JS payload
+  └── live.css              # Cached CSS rules
 ```
 
 ---
 
-## 🔧 Configuration
+## 📊 Addon Metadata Schema
 
-### Addon JSON Schema
+Each addon JSON declares:
 
 ```json
 {
-  "pack_id": "unique_id",
-  "pack_name": "Display Name",
-  "description": "What this pack does",
-  "defaults": {
-    "reload_extensions": ["extension@uuid"]
-  },
-  "steps": [
-    {
-      "name": "Step 1: Description",
-      "type": "dconf_dir",
-      "apply": [
-        "dconf write /path/to/key value"
-      ]
-    },
-    {
-      "name": "Step 2: JS Code",
-      "type": "js_eval",
-      "js_payload": "Main.panel.add_style_class_name('custom');"
-    },
-    {
-      "name": "Step 3: CSS",
-      "type": "css_live",
-      "css": "#panel { border-radius: 12px; }"
+  "id": "geometry.large",
+  "type": "dconf",
+  "name": "Geometry — Large",
+  "description": "...",
+  "applies_on": "startup",
+  "version": "1.0",
+  
+  "conflicts_with": ["geometry.standard", "geometry.compact"],
+  "requires": ["openbar@neuromorph"],
+  "safe_to_stack_with": ["surface.*", "bezel.*", "theme.*"],
+  
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "height": "42.0",
+      "vpad": "4.0"
     }
-  ]
+  }
 }
 ```
 
----
+### Metadata Fields
 
-## 📊 System Integration
-
-### Bootloader Extension (ESM Module)
-Located at `~/.local/share/gnome-shell/extensions/tahoe-boot@material-lab/`:
-- **extension.js** — ESM-compliant extension class
-- **metadata.json** — GNOME Shell 45-50 compatibility
-- Runs at shell startup, loads persisted payloads
-
-### Persistence Paths
-- `~/.config/tahoe/boot.js` — JS payloads (executed by bootloader)
-- `~/.config/tahoe/live.css` — CSS rules (injected live + loaded by bootloader)
-
-### DBus Integration
-- `org.gnome.Shell` / `Eval` method — Live JS injection into shell process
-- Fallback: Save to `boot.js` if DBus eval fails
-- Wayland-safe: Proper error handling for restricted compositors
+| Field | Type | Purpose |
+|-------|------|---------|
+| `id` | string | Unique addon identifier |
+| `type` | enum | dconf \| css \| js \| hybrid |
+| `name` | string | Human-readable name |
+| `applies_on` | enum | startup \| extension_enable \| extension_enable_once |
+| `conflicts_with` | array | Addon IDs to avoid |
+| `requires` | array | Required GNOME extensions |
+| `safe_to_stack_with` | array | Compatible addon patterns |
+| `dconf` | object | dconf schema → settings |
+| `css` | string | CSS rules to inject |
+| `js` | string | JavaScript payload |
 
 ---
 
-## 🚀 Advanced Usage
+## 🔒 Security & Quality
 
-### Apply Multiple Addons in Sequence
-
-```bash
-./lab.py apply --yolo addons/openbar_geometry.json && \
-./lab.py apply --yolo addons/openbar_material_surface.json && \
-./lab.py apply --yolo addons/openbar_diamond_bezel.json && \
-./lab.py apply --yolo addons/css_comprehensive_rounding.json
-```
-
-### Create Custom Addon
-
-```json
-{
-  "pack_id": "my_theme",
-  "pack_name": "My Custom Theme",
-  "description": "Personal configuration",
-  "steps": [
-    {
-      "name": "Set panel height",
-      "type": "dconf_dir",
-      "apply": ["dconf write /org/gnome/shell/extensions/openbar/height 40.0"]
-    },
-    {
-      "name": "Add custom CSS",
-      "type": "css_live",
-      "css": "#panel { background: rgba(20,20,20,0.95); }"
-    }
-  ]
-}
-```
-
-Save to `addons/my_theme.json` and apply:
-```bash
-./lab.py apply --yolo addons/my_theme.json
-```
-
-### Dry-Run (Preview Mode)
-
-```bash
-./lab.py apply addons/openbar_ultimate_hybrid.json --dry
-```
-
-Shows all actions that will be taken **without applying them**.
+- **No credentials** in repo (all in `.gitignore`)
+- **Full logging** to `~/.local/share/do_root_logs/`
+- **GNOME 45-50** support
+- **Wayland/X11** compatible
+- **Non-destructive** (rollback by deleting `~/.config/tahoe/`)
 
 ---
 
 ## 🐛 Troubleshooting
 
-### Extension Not Loading
+### Changes not applying?
 ```bash
-# Check if extension is visible to GNOME Shell
-gnome-extensions list --enabled | grep tahoe
-
-# Manually enable
+gnome-extensions list | grep tahoe-boot
+gnome-extensions disable tahoe-boot@material-lab
 gnome-extensions enable tahoe-boot@material-lab
-
-# Check shell logs
-journalctl -u gnome-session-manager -f
+# Logout & login
 ```
 
-### CSS Not Applying
-- Logout/login to reload shell and CSS
-- Or: Disable and re-enable the extension
-- Check `~/.config/tahoe/live.css` exists and is non-empty
+### dconf errors?
+- OpenBar extension may not be installed
+- Errors don't block CSS/JS application
 
-### DBus Eval Fails
-- Enable unsafe-mode: `./lab.py unlock`
-- Or: Check shell version is 45+
-- DBus errors are logged; payloads fall back to boot.js persistence
-
-### Screenshot Fallback Issues
-- grim requires Wayland compositor support (some compositors don't expose it)
-- This is non-blocking; styling still applies
-- Use `grim` manually if needed: `grim ~/screenshot.png`
-
----
-
-## 📁 Project Structure
-
-```
-gnome-material-lab-v6/
-├── lab.py                          # Main CLI engine
-├── do_root                         # Sudo helper with sysdig tracing
-├── scripts/
-│   ├── install_system_deps.sh      # Dependency installer
-│   ├── apply_system_changes.sh     # System integration
-│   └── run_install_with_pkexec.sh  # Privileged runner
-├── addons/                         # 17+ JSON theme packs
-│   ├── openbar_*.json
-│   ├── css_comprehensive_rounding.json
-│   └── design_*.json
-├── boot/
-│   └── boot.js                     # Bootloader template
-├── packs/                          # Preset full packages
-├── templates/
-│   ├── payload.js
-│   └── style.css
-├── library/                        # Shared code (future)
-├── snapshots/                      # Auto-generated screenshots
-├── logs/                           # Execution logs
-├── lab_state/                      # State tracking
-└── README.md
-```
-
----
-
-## 📝 Logging & Debugging
-
-### CLI Logs
-All operations logged with timestamps and status:
+### Extension won't enable?
 ```bash
-cat ~/.local/share/do_root_logs/YYYYMMDD_HHMMSS.log
+cat ~/.local/share/gnome-shell/extensions/tahoe-boot@material-lab/extension.js
+journalctl -f | grep tahoe
 ```
 
-### Shell Journal
-Monitor GNOME Shell for bootloader execution:
+### CSS not loading?
 ```bash
-journalctl -u gnome-shell -f
-```
-
-### Persistent State
-Check what was applied:
-```bash
-cat ~/.config/tahoe/boot.js
 cat ~/.config/tahoe/live.css
-gsettings get org.gnome.shell.extensions.openbar height
+gsettings get org.gnome.desktop.interface gtk-theme
 ```
 
 ---
 
-## 🔐 Security Notes
+## 📜 License
 
-- **Credentials**: `do_root` script contains hardcoded pass (local use only)
-- **DBus Eval**: Requires `disable-extension-version-validation` (unsafe-mode)
-- **Sysdig**: Requires CAP_SYS_RESOURCE; auto-fixes file ownership post-execution
-- **Persistence**: All payloads stored in user home; no system-wide changes
+MIT License
 
 ---
 
-## 🤝 Contributing
-
-Contributions welcome! To add new themes:
-
-1. Create a new `addons/my_theme.json` file
-2. Test with `./lab.py apply --yolo addons/my_theme.json --dry`
-3. Apply and verify visually
-4. Open a PR with description of theme
-
----
-
-## 📄 License
-
-MIT License — See [LICENSE](LICENSE) for details.
-
----
-
-## 🙌 Acknowledgments
-
-- GNOME Shell contributors & extension ecosystem
-- Material Design 3 for color & rounding principles
-- Wayland pioneers for robust security model
-
----
-
-## 📞 Support
-
-- **Issues**: Open a GitHub issue with reproduction steps
-- **Discussions**: Use GitHub Discussions for ideas & questions
-- **Shell Version**: Tested on GNOME 45, 46, 47, 48, 49, 50
-- **Wayland/X11**: Both supported; Wayland recommended
-
----
-
-<div align="center">
-
-**Made with ❤️ for GNOME Shell enthusiasts**
-
-*Press ⭐ if you find this useful!*
-
-</div>
+**Version**: 6.3 | **Updated**: 2025-12-18 | **Status**: Production Ready ✅

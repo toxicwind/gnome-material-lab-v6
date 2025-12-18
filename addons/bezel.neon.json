@@ -1,0 +1,21 @@
+{
+  "id": "bezel.neon",
+  "type": "dconf",
+  "name": "Bezel — Neon",
+  "description": "Neon border: hot pink/magenta, high alpha, rounded corners, vibrant shadow",
+  "applies_on": "startup",
+  "version": "1.0",
+  "conflicts_with": ["bezel.minimal", "bezel.subtle"],
+  "requires": ["openbar@neuromorph"],
+  "safe_to_stack_with": ["geometry.*", "surface.neon", "theme.neon_pink_cyan", "runtime.*"],
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "bordertype": "'solid'",
+      "bwidth": "2.0",
+      "balpha": "0.85",
+      "bcolor": "['1.0', '0.2', '0.8']",
+      "corner-radius": "true",
+      "shadow": "true"
+    }
+  }
+}

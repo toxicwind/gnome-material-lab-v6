@@ -1,0 +1,12 @@
+{
+  "id": "theme.flat_neutral",
+  "type": "css",
+  "name": "Theme — Flat Neutral",
+  "description": "Flat minimal CSS: low-contrast border, no shadow, basic padding (standard)",
+  "applies_on": "extension_enable",
+  "version": "1.0",
+  "conflicts_with": ["theme.glassmorphism", "theme.bold_cyan", "theme.neon_pink_cyan", "theme.refined"],
+  "requires": ["tahoe-boot@material-lab"],
+  "safe_to_stack_with": ["geometry.*", "surface.*", "bezel.*", "runtime.*", "css_comprehensive_rounding"],
+  "css": "#panel { border-bottom: 2px solid rgba(255, 255, 255, 0.6); box-shadow: none; padding: 0 12px; } #panel .panel-button { padding: 0 12px; }"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "bezel.subtle",
+  "type": "dconf",
+  "name": "Bezel — Subtle",
+  "description": "Subtle border: 1px light gray, low alpha, rounded corners, soft shadow (tweaked)",
+  "applies_on": "startup",
+  "version": "1.0",
+  "conflicts_with": ["bezel.minimal", "bezel.neon"],
+  "requires": ["openbar@neuromorph"],
+  "safe_to_stack_with": ["geometry.*", "surface.*", "theme.*", "runtime.*"],
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "bordertype": "'solid'",
+      "bwidth": "1.0",
+      "balpha": "0.45",
+      "bcolor": "['0.85', '0.88', '0.92']",
+      "corner-radius": "true",
+      "shadow": "true"
+    }
+  }
+}

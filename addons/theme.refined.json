@@ -1,0 +1,12 @@
+{
+  "id": "theme.refined",
+  "type": "css",
+  "name": "Theme — Refined",
+  "description": "Subtle refinements: low-contrast styling, elegant minimalism, muted tones",
+  "applies_on": "extension_enable",
+  "version": "1.0",
+  "conflicts_with": ["theme.flat_neutral", "theme.bold_cyan", "theme.glassmorphism", "theme.neon_pink_cyan"],
+  "requires": ["tahoe-boot@material-lab"],
+  "safe_to_stack_with": ["geometry.*", "surface.*", "bezel.*", "runtime.*", "css_comprehensive_rounding"],
+  "css": "#panel { border-bottom: 1px solid rgba(255, 255, 255, 0.25); box-shadow: none; } #panel .panel-button { padding: 0 12px; opacity: 0.95; transition: opacity 150ms ease; } #panel .panel-button:hover { opacity: 1; }"
+}

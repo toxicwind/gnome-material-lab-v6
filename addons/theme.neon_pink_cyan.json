@@ -1,0 +1,12 @@
+{
+  "id": "theme.neon_pink_cyan",
+  "type": "css",
+  "name": "Theme — Neon Pink & Cyan",
+  "description": "Vibrant neon aesthetic: hot pink accents, cyan highlights, glowing effects",
+  "applies_on": "extension_enable",
+  "version": "1.0",
+  "conflicts_with": ["theme.flat_neutral", "theme.bold_cyan", "theme.glassmorphism", "theme.refined"],
+  "requires": ["tahoe-boot@material-lab"],
+  "safe_to_stack_with": ["geometry.*", "surface.neon", "bezel.neon", "runtime.*"],
+  "css": "#panel { border-bottom: 2px solid rgba(255, 0, 200, 0.9); background: rgba(0, 0, 10, 0.95) !important; box-shadow: 0 0 20px rgba(255, 0, 200, 0.3); } #panel .panel-button { padding: 0 12px; color: rgba(0, 255, 255, 0.9); transition: all 200ms ease; } #panel .panel-button:hover { color: rgba(255, 0, 200, 1); text-shadow: 0 0 8px rgba(255, 0, 200, 0.6); }"
+}

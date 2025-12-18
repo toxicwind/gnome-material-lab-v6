@@ -1,0 +1,18 @@
+{
+  "id": "geometry.standard",
+  "type": "dconf",
+  "name": "Geometry — Standard",
+  "description": "OpenBar standard dimensions: 38px height, 2px vpad, 0px margin",
+  "applies_on": "startup",
+  "version": "1.0",
+  "conflicts_with": ["geometry.large", "geometry.compact"],
+  "requires": ["openbar@neuromorph"],
+  "safe_to_stack_with": ["surface.*", "bezel.*", "theme.*", "runtime.*"],
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "height": "38.0",
+      "vpad": "2.0",
+      "margin": "0.0"
+    }
+  }
+}

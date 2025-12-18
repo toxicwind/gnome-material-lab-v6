@@ -1,0 +1,12 @@
+{
+  "id": "theme.bold_cyan",
+  "type": "css",
+  "name": "Theme — Bold Cyan",
+  "description": "Bold modern CSS: vivid border, blur effect, smooth transitions, hover transforms (tweaked)",
+  "applies_on": "extension_enable",
+  "version": "1.0",
+  "conflicts_with": ["theme.flat_neutral", "theme.glassmorphism", "theme.neon_pink_cyan", "theme.refined"],
+  "requires": ["tahoe-boot@material-lab"],
+  "safe_to_stack_with": ["geometry.*", "surface.*", "bezel.*", "runtime.*", "css_comprehensive_rounding"],
+  "css": "#panel { border-bottom: 2px solid rgba(255, 255, 255, 0.55); box-shadow: none; backdrop-filter: blur(6px) saturate(120%); transition: background-color 240ms ease, transform 240ms ease; padding: 0 12px; } #panel .panel-button { padding: 0 12px; transition: transform 160ms ease; } #panel .panel-button:hover { transform: translateY(-2px); }"
+}

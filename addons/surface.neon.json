@@ -1,0 +1,21 @@
+{
+  "id": "surface.neon",
+  "type": "dconf",
+  "name": "Surface — Neon",
+  "description": "Neon aesthetic: deep blacks with vibrant color accents (vertical gradient)",
+  "applies_on": "startup",
+  "version": "1.0",
+  "conflicts_with": ["surface.vertical_neutral", "surface.horizontal_cool", "surface.vertical_cool"],
+  "requires": ["openbar@neuromorph"],
+  "safe_to_stack_with": ["geometry.*", "bezel.*", "theme.neon_pink_cyan", "runtime.*"],
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "gradient": "true",
+      "gradient-direction": "'vertical'",
+      "bgalpha": "0.90",
+      "bgcolor": "['0.03', '0.04', '0.05']",
+      "bgalpha2": "0.90",
+      "bgcolor2": "['0.06', '0.02', '0.12']"
+    }
+  }
+}
