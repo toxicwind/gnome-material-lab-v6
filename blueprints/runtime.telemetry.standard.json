@@ -1,0 +1,8 @@
+{
+  "id": "runtime.telemetry.standard",
+  "name": "Runtime \u2014 Standard Telemetry",
+  "type": "js",
+  "description": "Injects a heartbeat logger into ~/.config/tahoe/status.log",
+  "js": "try { const { GLib, Gio } = imports.gi; const f = Gio.File.new_for_path(GLib.get_home_dir() + '/.config/tahoe/status.log'); let cur = ''; try { const [ok, bytes] = f.load_contents(null); if (ok && bytes) cur = imports.byteArray.toString(bytes); } catch (e) {} const payload = { event: 'heartbeat', timestamp: new Date().toISOString() }; f.replace_contents(cur + JSON.stringify(payload) + '\\n', null, false, Gio.FileCreateFlags.NONE, null); } catch (e) {}",
+  "readability": 4.0
+}

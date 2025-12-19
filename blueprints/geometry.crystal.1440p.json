@@ -1,0 +1,16 @@
+{
+  "id": "geometry.crystal.1440p",
+  "type": "dconf",
+  "name": "Geometry \u2014 Crystal 1440p",
+  "description": "Optimized for 27in QHD. Wide margins (16px), floating island.",
+  "applies_on": "startup",
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "margin": "16px",
+      "g-margin": "16px",
+      "height": 38.0,
+      "position": "'top'"
+    }
+  },
+  "readability": 4.0
+}

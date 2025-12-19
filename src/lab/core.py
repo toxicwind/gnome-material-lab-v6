@@ -32,9 +32,9 @@ def ensure_deps():
         from gi.repository import GLib
     except ImportError:
         log("Missing python-dbus/gobject. Installing...", "🔧")
-        # Call do_root to install system deps (best-effort)
-        subprocess.run(["./do_root", "dnf", "install", "-y", "python3-dbus", "python3-gobject"], check=False)
-        subprocess.run(["./do_root", "apt", "install", "-y", "python3-dbus", "python3-gi"], check=False)
+        # Call llm_command_helper to install system deps (best-effort)
+        subprocess.run(["./llm_command_helper", "dnf", "install", "-y", "python3-dbus", "python3-gobject"], check=False)
+        subprocess.run(["./llm_command_helper", "apt", "install", "-y", "python3-dbus", "python3-gi"], check=False)
 
 # ============================================================================
 # 2. SCREENSHOTS (WAYLAND NATIVE)
@@ -215,6 +215,16 @@ def load_blueprint(name):
     log(f"Blueprint not found: {name}", "❌")
     return None
 
+def validate_blueprints(names):
+    """Checks a list of blueprints and returns only valid ones"""
+    valid = []
+    for name in names:
+        if load_blueprint(name):
+            valid.append(name)
+        else:
+            log(f"Warning: Atom '{name}' not found.", "⚠️")
+    return valid
+
 def check_conflicts(names):
     """Scan blueprints for overlapping DConf keys"""
     print(f"\n🔍 Conflict Analysis: {', '.join(names)}")
@@ -299,9 +309,9 @@ def list_addons():
                     print(f"  {f.stem:<40} — {data.get('name', 'Unknown')}")
                 except: pass
 
-if __name__ == "__main__":
+def main():
     # Refuse to run as root. lab.py must be run as the unprivileged user so
-    # $HOME, gsettings, and the portal session are correct. do_root is the
+    # $HOME, gsettings, and the portal session are correct. llm_command_helper is the
     # privileged helper that should be used to perform privileged actions.
     if hasattr(os, "geteuid") and os.geteuid() == 0:
         log("Refusing to run as root. Run as 'toxic' so $HOME, portal, and gsettings are correct.", "❌")
@@ -331,3 +341,6 @@ if __name__ == "__main__":
     elif args.cmd == "ghost": ghost_run()
     elif args.cmd == "peek": ghost_peek()
     else: parser.print_help()
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,42 @@
+{
+  "id": "surface.glass",
+  "type": "dconf",
+  "name": "Surface — Aero Glass",
+  "description": "High transparency with blur-my-shell integration and subtle gradients.",
+  "readability": 3.8,
+  "applies_on": "startup",
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "bgcolor": [
+        "0.1",
+        "0.1",
+        "0.15"
+      ],
+      "bgalpha": 0.2,
+      "bgcolor2": [
+        "0.2",
+        "0.2",
+        "0.3"
+      ],
+      "bgalpha2": 0.4,
+      "gradient": true,
+      "gradient-direction": "'vertical'"
+    },
+    "org.gnome.shell.extensions.blur-my-shell": {
+      "sigma": 30,
+      "brightness": 0.6,
+      "color": [
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "noise-lightness": 0.0,
+      "noise-amount": 0.0
+    },
+    "org.gnome.shell.extensions.blur-my-shell.panel": {
+      "blur": true,
+      "static-blur": true
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2025-12-18",
+  "groups": {
+    "geometry": {
+      "exclusive": true
+    },
+    "surface": {
+      "exclusive": true
+    },
+    "bezel": {
+      "exclusive": true
+    },
+    "theme": {
+      "exclusive": false
+    },
+    "runtime": {
+      "exclusive": false
+    }
+  },
+  "recommended_stacks": [
+    {
+      "name": "Corporate Clean",
+      "addons": [
+        "geometry.standard",
+        "surface.glass",
+        "bezel.soft",
+        "theme.layout.hide.panel"
+      ]
+    },
+    {
+      "name": "Cyberdeck",
+      "addons": [
+        "geometry.floating",
+        "surface.void",
+        "bezel.cyber",
+        "theme.effects.vortex.jitters",
+        "runtime.monitor"
+      ]
+    }
+  ],
+  "id": "core.manifest",
+  "readability": 4.0,
+  "description": "Atomic blueprint for core.manifest."
+}

@@ -1,8 +1,0 @@
-{
-  "id": "base_default",
-  "name": "Base Default \u2014 Lab Reset",
-  "description": "Deterministic reset to system defaults for all keys managed by the lab.",
-  "css": "",
-  "js": "",
-  "dconf": {}
-}

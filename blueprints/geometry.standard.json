@@ -1,0 +1,15 @@
+{
+  "id": "geometry.standard",
+  "type": "dconf",
+  "name": "Geometry \u2014 Standard",
+  "description": "Balanced visibility and touch targets",
+  "applies_on": "startup",
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "height": 38.0,
+      "vpad": 2.0,
+      "margin": 4.0
+    }
+  },
+  "readability": 4.0
+}

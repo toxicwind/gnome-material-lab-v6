@@ -3,7 +3,7 @@
 # ======================================
 
 # Secrets & Credentials
-do_root
+llm_command_helper
 *.pass
 *.secret
 .env
@@ -110,7 +110,7 @@ ghost_peek_*.png
 session.log
 compositor.log
 
-# Exclude only do_root — keep everything else
+# Exclude only llm_command_helper — keep everything else
 !/addons/
 !/scripts/
 !/boot/

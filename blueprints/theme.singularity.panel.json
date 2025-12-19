@@ -1,0 +1,21 @@
+{
+  "id": "theme.singularity.panel",
+  "name": "Theme \u2014 Singularity Panel",
+  "type": "mixed",
+  "description": "Atomic Panel: VisionOS, 24px Radius, 40px Blur",
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "height": 38.0,
+      "margin": "12px",
+      "corner-radius": 24.0,
+      "bg-color": [
+        "0.08",
+        "0.08",
+        "0.08"
+      ],
+      "bg-alpha": 0.45
+    }
+  },
+  "css": "/* Singularity Panel */\n#panel { height: 38px; background-color: rgba(20,20,20,0.45); backdrop-filter: blur(40px) saturate(180%); border-radius: 24px; margin: 12px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 8px 32px rgba(0,0,0,0.25); }\n.panel-button { border-radius: 12px; margin: 0 4px; }",
+  "readability": 4.0
+}

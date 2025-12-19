@@ -19,6 +19,7 @@ try:
     from rich.progress import track
     from rich import print as rprint
     console = Console()
+    TITLE = "[bold white]SINGULARITY[/bold white] [dim]ENGINE[/dim] [bold #00ff00]v7.0[/bold #00ff00]"
     HAS_RICH = True
 except ImportError:
     HAS_RICH = False
@@ -59,13 +60,18 @@ def apply_preset(name):
 
     if name == "apple_2025":
         selection = [
-            "surface_surface.glass",
-            "geometry_geometry.floating",
-            "geometry_geometry.compact", 
-            "bezel_bezel.soft",
-            "theme_effects_hover_zoom",
-            "theme_colors_neon_cyan",
-            "theme_layout_negative_margins"
+            "surface.glass",
+            "geometry.floating",
+            "geometry.compact", 
+            "bezel.soft",
+            "theme.singularity.panel",
+            "theme.singularity.colors",
+            "theme.tahoe.osd",
+            "theme.tahoe.popups",
+            "theme.effects.hover.zoom",
+            "theme.effects.flatten.buttons", 
+            "theme.layout.negative.margins",
+            "runtime.telemetry.standard"      
         ]
         
         valid = []
@@ -81,7 +87,7 @@ def apply_preset(name):
             from rich.progress import Progress, SpinnerColumn, TextColumn
             with Progress(SpinnerColumn(), TextColumn("[progress.description]{task.description}"), transient=True) as progress:
                 progress.add_task(description="Resetting System State...", total=None)
-                core.apply(["core_base_default"], clear=True) # Full clear for preset
+                core.apply(["core.base.default"], clear=True) # Full clear for preset
                 time.sleep(0.5)
                 
                 for s in valid:
@@ -89,11 +95,115 @@ def apply_preset(name):
                     core.apply([s], clear=False)
                     time.sleep(0.2)
         else:
-            core.apply(["core_base_default"], clear=True)
+            core.apply(["core.base.default"], clear=True)
             core.apply(valid, clear=False)
             
         rprint("\n[bold green]✔ VisionOS 2025 Experience Active.[/bold green]")
     
+    elif name == "crystal":
+        # Crystal: 27" 1440p Optimized
+        # Deep Glass, Floating Island, Stealth Bezels
+        selection = [
+            "surface.glass",
+            "geometry.crystal.1440p", 
+            "bezel.stealth",
+            "theme.effects.hover.zoom",
+            "theme.colors.neon.cyan"
+        ]
+        
+        valid = core.validate_blueprints(selection)
+        
+        if HAS_RICH:
+             from rich.progress import Progress, SpinnerColumn, TextColumn
+             with Progress(SpinnerColumn(), TextColumn("[progress.description]{task.description}"), transient=True) as progress:
+                progress.add_task(description="Polishing Crystal...", total=None)
+                core.apply(["core.base.default"], clear=True)
+                time.sleep(0.5)
+                for s in valid:
+                    progress.add_task(description=f"Injecting: {s}...", total=None)
+                    core.apply([s], clear=False)
+        else:
+            core.apply(["core.base.default"], clear=True)
+            core.apply(valid, clear=False)
+            
+        rprint("\n[bold cyan]✔ Crystal 1440p Experience Active.[/bold cyan]")
+
+    elif name == "tahoe_poc":
+        # MacTahoe Proof of Concept (Atomic)
+        # Derived from SCSS scan: 6px radius, tight margins
+        selection = [
+            "theme.tahoe.colors",
+            "theme.tahoe.osd",
+            "theme.tahoe.popups",
+            "theme.tahoe.panel",
+            "geometry.standard",
+            "bezel.soft"
+        ]
+        
+        valid = core.validate_blueprints(selection)
+        core.apply(["core.base.default"], clear=True)
+        core.apply(valid, clear=False)
+        rprint("\n[bold white]✔ MacTahoe PoC Active.[/bold white]")
+
+    elif name == "chaos_vortex":
+        # Chaos Vortex: All Atomic Effects
+        selection = [
+            "theme.layout.hide.panel",
+            "theme.effects.vortex.jitters",
+            "theme.effects.invert.hue",
+            "theme.effects.digital.decay",
+            "runtime.telemetry.standard"
+        ]
+        valid = core.validate_blueprints(selection)
+        core.apply(["core.base.default"], clear=True)
+        core.apply(valid, clear=False)
+        rprint("\n[bold red]✔ CHAOS VORTEX ACTIVE (Atomic Composition).[/bold red]")
+
+    elif name == "sequoia_full":
+        # Sequoia Full: The Complete Atomic Tahoe Reconstruction
+        selection = [
+            "theme.tahoe.colors",
+            "theme.tahoe.panel",
+            "theme.tahoe.popups",
+            "theme.tahoe.osd",
+            "theme.tahoe.dash",
+            "theme.tahoe.calendar",
+            "theme.tahoe.notifications",
+            "theme.tahoe.sliders",
+            "theme.tahoe.switches",
+            "theme.tahoe.buttons",
+            "theme.tahoe.dialogs",
+            "theme.tahoe.entries",
+            "geometry.standard",
+            "bezel.soft"
+        ]
+        valid = core.validate_blueprints(selection)
+        core.apply(["core.base.default"], clear=True)
+        core.apply(valid, clear=False)
+        rprint("\n[bold blue]✔ SEQUOIA FULL ACTIVE (Atomic Reconstruction).[/bold blue]")
+
+    elif name == "singularity_prime":
+        # Singularity Prime: The Ultimate Master Synthesis
+        selection = [
+            "theme.singularity.colors",
+            "theme.singularity.panel",
+            "theme.tahoe.osd",
+            "theme.tahoe.popups",
+            "geometry.floating",
+            "bezel.cyber",
+            "surface.glass",
+            "theme.effects.hover.zoom",
+            "theme.effects.flatten.buttons",
+            "theme.layout.negative.margins",
+            "runtime.monitor",
+            "runtime.telemetry.standard",
+            "core.settings.animations"
+        ]
+        valid = core.validate_blueprints(selection)
+        core.apply(["core.base.default"], clear=True)
+        core.apply(valid, clear=False)
+        rprint("\n[bold green]✔ SINGULARITY PRIME MASTER SYNTHESIS ACTIVE.[/bold green]")
+
     else:
         rprint(f"[bold red]Unknown preset: {name}[/bold red]")
         sys.exit(1)
@@ -118,12 +228,12 @@ def tui_loop():
             
             groups = {}
             for b in blueprints:
-                 prefix = b['id'].split('_')[0]
+                 prefix = b['id'].split('.')[0]
                  if prefix not in groups: groups[prefix] = []
                  groups[prefix].append(b)
             
             idx = 1
-            table = Table(title="Atomic Catalog", show_header=True, header_style="bold magenta", box=None)
+            table = Table(title="[bold white]Atomic Catalog[/bold white]", border_style="dim white", box=box.ROUNDED)
             table.add_column("No.", style="dim", width=4)
             table.add_column("State", width=6)
             table.add_column("ID", style="cyan")
@@ -194,7 +304,7 @@ def load_catalog():
 def apply_composition(ids):
     if HAS_RICH: console.rule("[bold green]APPLYING COMPOSITION")
     reset = input("Reset to Base Checkpoint first? [Y/n]: ").lower().strip()
-    if reset != 'n': core.apply(["core_base_default"])
+    if reset != 'n': core.apply(["core.base.default"])
     
     if not core.check_conflicts(ids):
         proceed = input("Conflicts detected. Proceed? [y/N]: ").lower().strip()

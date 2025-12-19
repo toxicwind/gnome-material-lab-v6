@@ -1,0 +1,8 @@
+{
+  "id": "theme.tahoe.colors",
+  "name": "Theme \u2014 MacTahoe Colors",
+  "type": "css",
+  "description": "Atomic Palette: White Glass, Dark Overlays, System Text",
+  "css": "/* Tahoe Palette */\n:root {\n  --tahoe-base: rgba(255,255,255,0.95);\n  --tahoe-bg: #f5f5f5;\n  --tahoe-dark-bg: rgba(0,0,0,0.6);\n  --tahoe-fg: #242424;\n  --tahoe-radius: 6px;\n  --tahoe-panel-bg: rgba(255,255,255,0.2);\n}\n",
+  "readability": 4.0
+}

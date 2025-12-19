@@ -1,0 +1,8 @@
+{
+  "id": "theme.tahoe.buttons",
+  "name": "Theme \u2014 MacTahoe Buttons",
+  "type": "css",
+  "description": "MacTahoe Button styling. Features minimalist flat buttons and circular icon buttons.",
+  "css": ".button { min-height: 22px; padding: 6px 12px; border-radius: 8px; border: none; background-color: rgba(255, 255, 255, 0.1); color: #fdfdfd; }\n.button:hover { background-color: rgba(255, 255, 255, 0.15); }\n.button:active { background-color: rgba(255, 255, 255, 0.25); }\n.button.default { background-color: #007aff; color: white; }\n.icon-button { min-height: 32px; min-width: 32px; padding: 4px; border-radius: 99px; border: none; background-color: transparent; color: #fdfdfd; }\n.icon-button:hover { background-color: rgba(255, 255, 255, 0.1); }",
+  "readability": 4.0
+}

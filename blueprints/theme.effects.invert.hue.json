@@ -1,0 +1,8 @@
+{
+  "id": "theme.effects.invert.hue",
+  "name": "Effects \u2014 Invert & Hue Rotate",
+  "type": "css",
+  "description": "Inverts world colors and rotates hue 180deg.",
+  "css": ".stage { filter: invert(1) hue-rotate(180deg) !important; transition: filter 300ms ease !important; }",
+  "readability": 4.0
+}

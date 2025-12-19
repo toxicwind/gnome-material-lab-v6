@@ -3,7 +3,7 @@
 
 # 1. Generate massive stdout (approx 200KB)
 for i in {1..2000}; do
-  echo "This is line $i of the massive output to test the intelligent truncation feature of do_root v7.0"
+  echo "This is line $i of the massive output to test the intelligent truncation feature of llm_command_helper v7.0"
 done
 
 # 2. Touch the same file many times to test deduplication

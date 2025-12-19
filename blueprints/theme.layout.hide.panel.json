@@ -1,0 +1,8 @@
+{
+  "id": "theme.layout.hide.panel",
+  "name": "Layout \u2014 Hide Panel",
+  "type": "css",
+  "description": "Aggressively hides the top bar (panel) and zeros its font size.",
+  "css": ".panel { height: 0 !important; min-height: 0 !important; visibility: hidden !important; opacity: 0.0 !important; display: none !important; }\n.panel * { font-size: 0 !important; line-height: 0 !important; }",
+  "readability": 4.0
+}

@@ -1,0 +1,12 @@
+{
+  "id": "core.settings.animations",
+  "name": "Core \u2014 Enable Animations",
+  "type": "dconf",
+  "description": "Ensures GNOME desktop animations are enabled.",
+  "dconf": {
+    "org.gnome.desktop.interface": {
+      "enable-animations": true
+    }
+  },
+  "readability": 4.0
+}

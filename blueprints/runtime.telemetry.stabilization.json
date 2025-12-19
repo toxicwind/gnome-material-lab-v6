@@ -1,0 +1,8 @@
+{
+  "id": "runtime.telemetry.stabilization",
+  "name": "Runtime \u2014 Stabilization Telemetry",
+  "type": "js",
+  "description": "Structured telemetry heartbeat for pipeline stabilization.",
+  "js": "try { const { GLib, Gio } = imports.gi; const path = GLib.get_home_dir() + '/.config/tahoe/status.log'; const file = Gio.File.new_for_path(path); const logEntry = { timestamp: new Date().toISOString(), event: 'telemetry', cycle: '004_stabilization', message: 'heartbeat active' }; const line = JSON.stringify(logEntry) + '\\n'; try { const replace_handle = file.append_to(Gio.FileQueryInfoFlags.NONE, null); const output_stream = new Gio.DataOutputStream({ base_stream: replace_handle }); output_stream.put_string(line, null); output_stream.close(null); } catch (e) { log('[Tahoe] Telemetry append failed: ' + e); } } catch (e) { log('[Tahoe] Stabilization Error: ' + e); }",
+  "readability": 4.0
+}

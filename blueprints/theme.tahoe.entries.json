@@ -1,0 +1,8 @@
+{
+  "id": "theme.tahoe.entries",
+  "name": "Theme \u2014 MacTahoe Entries",
+  "type": "css",
+  "description": "MacTahoe Text Entry styling. Features soft backgrounds and high-contrast caret.",
+  "css": "StEntry { min-height: 32px; padding: 4px 12px !important; color: #fdfdfd; caret-color: #fdfdfd; background-color: rgba(255, 255, 255, 0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }\nStEntry:hover { background-color: rgba(255, 255, 255, 0.08); }\nStEntry:focus { background-color: rgba(255, 255, 255, 0.1); border-color: #007aff; }\nStLabel.hint-text { margin-left: 4px; color: rgba(255,255,255,0.5); }",
+  "readability": 4.0
+}

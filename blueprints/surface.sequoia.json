@@ -1,0 +1,35 @@
+{
+    "id": "surface.sequoia",
+    "type": "dconf",
+    "name": "Surface — Sequoia",
+    "description": "Deep organic greens and wood tones with glass overlays, inspired by macOS Sequoia.",
+    "readability": 4.0,
+    "applies_on": "startup",
+    "dconf": {
+        "org.gnome.shell.extensions.openbar": {
+            "bgcolor": [
+                "0.1",
+                "0.25",
+                "0.15"
+            ],
+            "bgalpha": 0.85,
+            "bgcolor2": [
+                "0.2",
+                "0.35",
+                "0.25"
+            ],
+            "bgalpha2": 0.7,
+            "gradient": true,
+            "gradient-direction": "'horizontal'",
+            "fgcolor": [
+                "0.9",
+                "0.95",
+                "0.9"
+            ]
+        },
+        "org.gnome.shell.extensions.blur-my-shell": {
+            "sigma": 45,
+            "brightness": 0.5
+        }
+    }
+}

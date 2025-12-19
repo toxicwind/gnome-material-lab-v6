@@ -1,0 +1,8 @@
+{
+    "project": "gnome-material-lab-v6",
+    "category": "surface",
+    "description": "Background and texture definitions (Glass, Neon, Void, Sequoia).",
+    "rules": [
+        "Surface atoms define the fundamental material properties of the shell."
+    ]
+}

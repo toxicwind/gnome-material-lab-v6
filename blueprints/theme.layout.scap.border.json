@@ -1,0 +1,8 @@
+{
+  "id": "theme.layout.scap.border",
+  "name": "Layout \u2014 Scap Highlight",
+  "type": "css",
+  "description": "Magenta bottom border for panel focus.",
+  "css": "#panel { border-bottom: 3px solid #ff00ff; }",
+  "readability": 4.0
+}

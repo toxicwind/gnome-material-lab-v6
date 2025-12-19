@@ -1,0 +1,25 @@
+{
+    "project": "gnome-material-lab-v6",
+    "category": "blueprints",
+    "description": "Atomic configuration units for GNOME Shell aesthetics and behavior.",
+    "structure": {
+        "required_fields": [
+            "id",
+            "type",
+            "description",
+            "readability"
+        ],
+        "naming_convention": "category.id.json (dot-notation)",
+        "categories": [
+            "core",
+            "theme",
+            "surface",
+            "geometry",
+            "runtime"
+        ]
+    },
+    "rules": [
+        "Do not bundle unrelated concerns (e.g., no CSS in runtime blueprints).",
+        "Ensure 'readability' score (0-4.0) is present in metadata."
+    ]
+}

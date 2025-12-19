@@ -1,0 +1,8 @@
+{
+  "id": "theme.tahoe.notifications",
+  "name": "Theme \u2014 MacTahoe Notifications",
+  "type": "css",
+  "description": "MacTahoe Banner and Notification tray styling. High radius and subtle shadows.",
+  "css": ".notification-banner { font-size: 1em; width: 34em; min-height: 64px; margin: 12px 6px 8px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.75); box-shadow: 0 3px 5px rgba(0,0,0,0.15); color: #fdfdfd; background-color: #1a1a1a; }\n.notification-banner .notification-icon { padding: 6px; }\n.notification-banner .notification-content { padding: 6px; spacing: 6px; }\n.notification-banner .notification-actions { background-color: transparent; padding-top: 0; border-top: 1px solid rgba(255,255,255,0.1); spacing: 0; }\n.notification-banner .notification-button { min-height: 32px; padding: 0 12px; background-color: transparent; color: #fdfdfd; font-weight: 500; border-width: 0; }\n.notification-banner .notification-button:hover { background-color: rgba(255,255,255,0.1); }",
+  "readability": 4.0
+}

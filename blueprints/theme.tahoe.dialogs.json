@@ -1,0 +1,8 @@
+{
+  "id": "theme.tahoe.dialogs",
+  "name": "Theme \u2014 MacTahoe Dialogs",
+  "type": "css",
+  "description": "MacTahoe Modal Dialog styling. Features large border radii and consistent padding.",
+  "css": ".modal-dialog { background-color: #1a1a1a; border-radius: 24px; border: 1px solid rgba(0,0,0,0.75); box-shadow: 0 3px 6px rgba(0,0,0,0.35); color: #fdfdfd; padding: 8px; }\n.modal-dialog-linked-button { min-height: 40px; padding: 0 16px; margin: 8px !important; border: none !important; border-radius: 12px; background-color: rgba(255,255,255,0.05); color: #fdfdfd; }\n.modal-dialog-linked-button:last-child { background-color: #007aff; color: white !important; }\n.message-dialog-title { text-align: center; font-weight: bold; font-size: 1.25em; }\n.message-dialog-description { text-align: center; color: rgba(255,255,255,0.7); }",
+  "readability": 4.0
+}

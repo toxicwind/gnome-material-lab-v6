@@ -1,0 +1,8 @@
+{
+  "id": "theme.colors.sentinel",
+  "name": "Colors \u2014 Sentinel Green",
+  "type": "css",
+  "description": "Visual indicator for sentinel monitoring.",
+  "css": ".sentinel { color: green; }",
+  "readability": 4.0
+}

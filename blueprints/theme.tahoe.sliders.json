@@ -1,0 +1,8 @@
+{
+  "id": "theme.tahoe.sliders",
+  "name": "Theme \u2014 MacTahoe Sliders",
+  "type": "css",
+  "description": "MacTahoe Slider and BarLevel styling. Features thin minimalist bars with white accents.",
+  "css": ".slider { height: 8px; color: white; border-radius: 16px; -slider-height: 8px; -slider-background-color: rgba(255, 255, 255, 0.1); -slider-border-color: transparent; -slider-active-background-color: white; -slider-active-border-color: transparent; -slider-border-width: 0; -slider-handle-radius: 0; -slider-handle-border-width: 0; -barlevel-height: 8px; -barlevel-background-color: rgba(255, 255, 255, 0.1); -barlevel-border-color: transparent; -barlevel-active-background-color: white; }",
+  "readability": 4.0
+}

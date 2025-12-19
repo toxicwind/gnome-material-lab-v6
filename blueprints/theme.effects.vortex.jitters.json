@@ -1,0 +1,8 @@
+{
+  "id": "theme.effects.vortex.jitters",
+  "name": "Effects \u2014 Vortex Jitters",
+  "type": "js",
+  "description": "Clutter-based gravity pull jitters for windows.",
+  "js": "try { const { Clutter } = imports.gi; const STAGE_W = global.stage.width; const STAGE_H = global.stage.height; function applyChaos() { (global.get_window_actors() || []).forEach(a => { try { const [x, y] = a.get_position(); const dx = (STAGE_W / 2 - x) * 0.02; const dy = (STAGE_H / 2 - y) * 0.02; const rX = (Math.random() - 0.5) * 10; const rY = (Math.random() - 0.5) * 10; a.ease({ 'translation-x': a.translation_x + dx + rX, 'translation-y': a.translation_y + dy + rY }, 80, Clutter.AnimationMode.EASE_IN_OUT_QUAD); } catch (e) {} }); } imports.gi.GLib.timeout_add(imports.gi.GLib.PRIORITY_DEFAULT, 200, () => { applyChaos(); return true; }); } catch (e) {}",
+  "readability": 4.0
+}

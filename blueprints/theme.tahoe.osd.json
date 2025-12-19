@@ -1,0 +1,8 @@
+{
+  "id": "theme.tahoe.osd",
+  "name": "Theme \u2014 MacTahoe OSD",
+  "type": "css",
+  "description": "Atomic OSD: 26px Radius, Dark Background, Center Align",
+  "css": "/* Tahoe OSD */\n.osd-window {\n  border-radius: 26px;\n  background-color: rgba(30,30,30,0.85);\n  border: 1px solid rgba(0,0,0,0.5);\n  box-shadow: 0 8px 32px rgba(0,0,0,0.4);\n  color: #eeeeee;\n}\n.level-bar { border-radius: 16px; background-color: #ffffff; }",
+  "readability": 4.0
+}

@@ -1,0 +1,8 @@
+{
+  "id": "theme.tahoe.calendar",
+  "name": "Theme \u2014 MacTahoe Calendar",
+  "type": "css",
+  "description": "MacTahoe Date/Time and Calendar styling. Features soft translucent backgrounds and circular day selection.",
+  "css": ".datemenu-popover { border-radius: 20px !important; }\n#calendarArea { padding: 6px 0; }\n.datemenu-calendar-column { spacing: 6px; border: none; padding-left: 6px; }\n.datemenu-today-button { border: none; box-shadow: none; background: none; padding: 6px 12px; margin: 6px 12px; color: #fdfdfd; border-radius: 6px; }\n.calendar { border: none; box-shadow: none !important; background-color: transparent; padding: 6px; margin: 0 6px; }\n.calendar-day, .calendar-day-base { text-align: center; width: 3em; height: 3em; padding: 0; margin: 2px; border-radius: 99px; color: #fdfdfd; background-color: transparent; }\n.calendar-day:hover, .calendar-day:focus { background-color: rgba(255,255,255,0.1); }\n.calendar-today { font-weight: bold; color: #fdfdfd !important; background-color: rgba(255,255,255,0.1); border: none; }\n.calendar-day-heading { width: 32px !important; height: 26px !important; margin: 6px; padding: 0 !important; background-color: transparent !important; color: rgba(255,255,255,0.5) !important; font-weight: bold; }",
+  "readability": 4.0
+}

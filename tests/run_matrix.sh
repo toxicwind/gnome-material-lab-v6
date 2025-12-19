@@ -2,6 +2,7 @@
 set -euo pipefail
 mkdir -p reports/cycle_006
 LOG="reports/cycle_006/matrix.jsonl"
+export PYTHONPATH="${PYTHONPATH:-}:$(pwd)/src"
 : > "$LOG"
 
 # Helper to verify files exist and are owned by user
@@ -19,14 +20,14 @@ apply_and_verify() {
   
   # 1. Reset (Quietly)
   # echo "    [Resetting to base_default...]"
-  # ./do_root python3 lab.py apply blueprints/base_default.json >/dev/null 2>&1
+  # ./llm_command_helper python3 lab.py apply blueprints/base_default.json >/dev/null 2>&1
   
   # 2. Apply Candidate (With visible output)
   echo "    [Applying candidate...]"
   local start=$(date +%s%N)
   local status="FAIL"
   
-  if ./do_root python3 lab.py apply "$bp"; then
+  if python3 -m lab.core apply "$bp"; then
       status="PASS"
   else
       echo "    [!!!] FAILED to apply $bp"

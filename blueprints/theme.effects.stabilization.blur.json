@@ -1,0 +1,8 @@
+{
+  "id": "theme.effects.stabilization.blur",
+  "name": "Effects \u2014 Stabilization Blur",
+  "type": "css",
+  "description": "Subtle panel blur and opacity transitions.",
+  "css": ".panel { background-color: rgba(0,0,0,0.85) !important; transition: background-color 1s ease !important; }",
+  "readability": 4.0
+}

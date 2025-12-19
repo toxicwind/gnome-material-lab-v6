@@ -1,0 +1,8 @@
+{
+  "id": "runtime.metric.sentinel",
+  "name": "Runtime \u2014 Metric Sentinel",
+  "type": "js",
+  "description": "Performance monitor with jitter detection.",
+  "js": "const GLib = imports.gi.GLib; let last = GLib.get_monotonic_time(); GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1000, () => { let now = GLib.get_monotonic_time(); let delta = (now - last) / 1000; last = now; if (Math.abs(delta - 1000) > 20) print(\"Sentinel Jitter: \" + delta); return true; });",
+  "readability": 4.0
+}

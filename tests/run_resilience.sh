@@ -21,11 +21,11 @@ log_result() {
 # Test 1: Invalid JSON
 echo "1. Invalid JSON Test"
 echo "{ bad_json: " > tests/invalid.json
-if ./do_root python3 lab.py apply tests/invalid.json 2>&1 | grep -q "Blueprint not found"; then
+if ./llm_command_helper python3 lab.py apply tests/invalid.json 2>&1 | grep -q "Blueprint not found"; then
      # lab.py loads with json.loads, which raises JSONDecodeError. 
      # Actually lab.py code catches errors in load_blueprint? 
      # Looking at lab.py: load_blueprint returns None if not found, but if file exists and is bad JSON, json.loads raises exception not caught inside load_blueprint (it is called directly).
-     # So do_root should fail.
+     # So llm_command_helper should fail.
      log_result "Invalid JSON" "FAIL" "Expected failure, but got 'Blueprint not found' or success?"
 elif [ $? -ne 0 ]; then
      log_result "Invalid JSON" "PASS" "Graceful crash/exit on bad JSON"
@@ -38,7 +38,7 @@ fi
 # Test 2: Missing Config Dir
 echo "2. Missing Config Dir"
 rm -rf /home/toxic/.config/tahoe
-./do_root python3 lab.py apply blueprints/base_default.json >/dev/null
+./llm_command_helper python3 lab.py apply blueprints/base_default.json >/dev/null
 if [ -d "/home/toxic/.config/tahoe" ] && [ -f "/home/toxic/.config/tahoe/boot.js" ]; then
     log_result "Recreate Config" "PASS" "Directory recreated"
 else
@@ -48,10 +48,10 @@ fi
 # Test 3: Deleted Payload (Runtime resilience)
 echo "3. Deleted Payload"
 # Reset first
-./do_root python3 lab.py apply blueprints/base_default.json >/dev/null
+./llm_command_helper python3 lab.py apply blueprints/base_default.json >/dev/null
 rm /home/toxic/.config/tahoe/boot.js
 # Apply something else
-./do_root python3 lab.py apply blueprints/cycle_001_decay.json >/dev/null
+./llm_command_helper python3 lab.py apply blueprints/cycle_001_decay.json >/dev/null
 if [ -f "/home/toxic/.config/tahoe/boot.js" ]; then
     log_result "Restore Payload" "PASS" "boot.js matched restored/updated"
 else
@@ -61,7 +61,7 @@ fi
 # Test 4: Read-Only Payload (Permission Handling)
 echo "4. Read-Only Payload"
 chmod 400 /home/toxic/.config/tahoe/boot.js
-if ./do_root python3 lab.py apply blueprints/base_default.json >/dev/null 2>&1; then
+if ./llm_command_helper python3 lab.py apply blueprints/base_default.json >/dev/null 2>&1; then
     log_result "RO Payload" "FAIL" "Overwrote RO file unexpectedly (or python ignored perms)"
 else
     log_result "RO Payload" "PASS" "Refused to overwrite RO file (Expected PermissionError)"
@@ -71,7 +71,7 @@ chmod 644 /home/toxic/.config/tahoe/boot.js
 # Test 5: Corrupt Log (Append Check)
 echo "5. Corrupt Log"
 echo "CORRUPT_LINE_GARBAGE" >> /home/toxic/.config/tahoe/status.log
-if ./do_root python3 lab.py apply blueprints/base_default.json >/dev/null; then
+if ./llm_command_helper python3 lab.py apply blueprints/base_default.json >/dev/null; then
     log_result "Corrupt Log" "PASS" "Appended despite garbage"
 else
     log_result "Corrupt Log" "FAIL" "Crashed on corrupt log"
@@ -80,7 +80,7 @@ fi
 # Test 6: Missing CSS
 echo "6. Missing CSS"
 rm /home/toxic/.config/tahoe/live.css
-./do_root python3 lab.py apply blueprints/base_default.json >/dev/null
+./llm_command_helper python3 lab.py apply blueprints/base_default.json >/dev/null
 if [ -f "/home/toxic/.config/tahoe/live.css" ]; then
     log_result "Restore CSS" "PASS" "live.css recreated"
 else
@@ -90,7 +90,7 @@ fi
 # Test 7: Read-Only Log
 echo "7. Read-Only Log"
 chmod 400 /home/toxic/.config/tahoe/status.log
-if ./do_root python3 lab.py apply blueprints/base_default.json >/dev/null 2>&1; then
+if ./llm_command_helper python3 lab.py apply blueprints/base_default.json >/dev/null 2>&1; then
     log_result "RO Log" "FAIL" "Wrote to RO log unexpectedly"
 else
     log_result "RO Log" "PASS" "Refused to write RO log"
@@ -100,7 +100,7 @@ chmod 644 /home/toxic/.config/tahoe/status.log
 # Test 8: Read-Only CSS
 echo "8. Read-Only CSS"
 chmod 400 /home/toxic/.config/tahoe/live.css
-if ./do_root python3 lab.py apply blueprints/base_default.json >/dev/null 2>&1; then
+if ./llm_command_helper python3 lab.py apply blueprints/base_default.json >/dev/null 2>&1; then
     log_result "RO CSS" "FAIL" "Wrote to RO CSS unexpectedly"
 else
     log_result "RO CSS" "PASS" "Refused to write RO CSS"
@@ -110,7 +110,7 @@ chmod 644 /home/toxic/.config/tahoe/live.css
 # Test 9: Invalid CSS Content (Passthrough)
 echo "9. Invalid CSS Content"
 echo '{"css": "INVALID_CSS_SYNTAX :::"}' > tests/bad_css.json
-if ./do_root python3 lab.py apply tests/bad_css.json >/dev/null; then
+if ./llm_command_helper python3 lab.py apply tests/bad_css.json >/dev/null; then
     if grep -q "INVALID_CSS_SYNTAX" /home/toxic/.config/tahoe/live.css; then
         log_result "Invalid CSS" "PASS" "Wrote invalid CSS (Passthrough)"
     else
@@ -123,7 +123,7 @@ fi
 # Test 10: Invalid JS Content (Passthrough)
 echo "10. Invalid JS Content"
 echo '{"js": "function(syntax_error"}' > tests/bad_js.json
-if ./do_root python3 lab.py apply tests/bad_js.json >/dev/null; then
+if ./llm_command_helper python3 lab.py apply tests/bad_js.json >/dev/null; then
     if grep -q "syntax_error" /home/toxic/.config/tahoe/boot.js; then
         log_result "Invalid JS" "PASS" "Wrote invalid JS (Passthrough)"
     else
@@ -137,7 +137,7 @@ fi
 echo "11. Blocking File"
 rm -rf /home/toxic/.config/tahoe
 touch /home/toxic/.config/tahoe
-if ./do_root python3 lab.py apply blueprints/base_default.json >/dev/null 2>&1; then
+if ./llm_command_helper python3 lab.py apply blueprints/base_default.json >/dev/null 2>&1; then
     log_result "Blocking File" "FAIL" "Succeeded despite blocking file?"
 else
     log_result "Blocking File" "PASS" "Failed on blocking file (Expected)"
@@ -151,7 +151,7 @@ echo '{}' > tests/empty.json
 # check return function apply(names): if not settings: log("No...", "X"); return.
 # It returns None. implicitly. So exit code 0 usually?
 # We check logs.
-OUT=$(./do_root python3 lab.py apply tests/empty.json)
+OUT=$(./llm_command_helper python3 lab.py apply tests/empty.json)
 if echo "$OUT" | grep -q "No valid blueprints"; then
     log_result "Empty Blueprint" "PASS" "Handled empty blueprint gracefully"
 else

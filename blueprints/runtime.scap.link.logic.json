@@ -1,0 +1,8 @@
+{
+  "id": "runtime.scap.link.logic",
+  "name": "Runtime \u2014 Scap Link Logic",
+  "type": "js",
+  "description": "Kernel-User correlation marker emission.",
+  "js": "const Gio = imports.gi.Gio; try { Gio.File.new_for_path(\"/dev/shm/tahoe_scap_marker\").replace_contents(\"MARKER\", null, false, Gio.FileCreateFlags.NONE, null); print(\"Scap Marker Emitted\"); } catch(e) { log(e); }",
+  "readability": 4.0
+}

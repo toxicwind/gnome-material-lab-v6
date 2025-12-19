@@ -1,0 +1,15 @@
+{
+    "project": "gnome-material-lab-v6",
+    "category": "theme",
+    "description": "Visual styling atoms including colors, effects, and layouts.",
+    "subcategories": [
+        "colors",
+        "effects",
+        "layout",
+        "tahoe",
+        "singularity"
+    ],
+    "rules": [
+        "Theme atoms should affect visual presentation only."
+    ]
+}

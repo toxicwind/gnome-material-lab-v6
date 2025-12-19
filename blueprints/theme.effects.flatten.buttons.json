@@ -1,0 +1,8 @@
+{
+  "id": "theme.effects.flatten.buttons",
+  "name": "Effects \u2014 Flatten Buttons",
+  "type": "css",
+  "description": "Removes shadows and backgrounds from panel buttons for a flat look.",
+  "css": ".panel-button { box-shadow: none !important; background-color: transparent !important; border: none !important; } .panel-button:hover { background-color: rgba(255,255,255,0.1) !important; }",
+  "readability": 4.0
+}

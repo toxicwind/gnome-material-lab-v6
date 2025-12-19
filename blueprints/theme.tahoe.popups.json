@@ -1,0 +1,8 @@
+{
+  "id": "theme.tahoe.popups",
+  "name": "Theme \u2014 MacTahoe Popovers",
+  "type": "css",
+  "description": "Atomic Popups: 16px Radius, Clean Shadows",
+  "css": "/* Tahoe Popups */\n.popup-menu-boxpointer { -arrow-border-radius: 16px; -arrow-background-color: transparent; }\n.popup-menu-content {\n  border-radius: 16px;\n  padding: 8px;\n  margin: 6px;\n  box-shadow: 0 5px 15px rgba(0,0,0,0.15);\n  background-color: var(--tahoe-base, #ffffff);\n}\n.popup-menu-item { border-radius: 8px; transition: background 100ms; }",
+  "readability": 4.0
+}

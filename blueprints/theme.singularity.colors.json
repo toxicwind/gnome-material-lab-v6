@@ -1,0 +1,8 @@
+{
+  "id": "theme.singularity.colors",
+  "name": "Theme \u2014 Singularity Colors",
+  "type": "css",
+  "description": "Atomic Palette: VisionOS Neon, Spatial Depth",
+  "css": "/* Singularity Palette */\n:root {\n  --tahoe-base: rgba(30,30,30,0.6);\n  --tahoe-bg: #1e1e1e;\n  --tahoe-fg: #ffffff;\n  --tahoe-accent: #00ffff;\n  --tahoe-radius: 24px;\n}\n.panel-button:hover { background-color: rgba(255,255,255,0.15) !important; transform: scale(1.05); box-shadow: 0 0 15px rgba(0,255,255,0.3); transition: all 0.2s cubic-bezier(0,0,0.2,1); }",
+  "readability": 4.0
+}

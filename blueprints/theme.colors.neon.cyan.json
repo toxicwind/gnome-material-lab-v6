@@ -1,0 +1,8 @@
+{
+  "id": "theme.colors.neon.cyan",
+  "type": "css",
+  "name": "Colors \u2014 Neon Cyan",
+  "description": "Cyan glow shadows on hover",
+  "css": "#panel .panel-button:hover { box-shadow: 0 0 15px rgba(0,255,255,0.8); z-index: 100; }",
+  "readability": 4.0
+}

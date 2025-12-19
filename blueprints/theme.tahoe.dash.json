@@ -1,0 +1,8 @@
+{
+  "id": "theme.tahoe.dash",
+  "name": "Theme \u2014 MacTahoe Dash",
+  "type": "css",
+  "description": "Ported MacTahoe Dash styling. Includes BigSur-style app icons and rounded tooltips.",
+  "css": ".dash-label { color: #fdfdfd; background-color: rgba(0, 0, 0, 0.75); border-radius: 8px; padding: 6px 12px; margin: 6px; box-shadow: none !important; border: none !important; text-align: center; -y-offset: 12px; -x-offset: 8px; font-weight: 400; }\n#dash .empty-dash-drop-target { width: 32px; height: 32px; }\n.show-apps-icon { color: transparent !important; background-image: url('resource:///org/gnome/shell/theme/view-app-grid.svg'); background-size: contain; }\n.show-apps:hover .show-apps-icon, .show-apps:active .show-apps-icon, .show-apps:checked .show-apps-icon, .show-apps:focus .show-apps-icon { color: transparent !important; }",
+  "readability": 4.0
+}
