@@ -1,0 +1,25 @@
+[tool.poetry]
+name = "gnome-material-lab"
+version = "6.5.0"
+description = "Singularity Engine: Advanced GNOME Blueprint Pipeline"
+authors = ["Toxic <toxic@local>"]
+readme = "README.md"
+packages = [
+    { include = "lab.py" },
+    { include = "scripts" },
+]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+# System dependencies usually provided by global site-packages
+# explicitly listing them for documentation
+PyGObject = "*" 
+dbus-python = "*"
+
+[tool.poetry.scripts]
+flow = "scripts.flow:main"
+lab = "lab:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
