@@ -1,0 +1,29 @@
+{
+    "id": "theme.singularity",
+    "name": "Theme — Singularity (Apple 2025)",
+    "type": "composite",
+    "description": "Beyond MacTahoe: VisionOS Glass, Floating Geometry, Soft Bezels, Neon Accents.",
+    "applies_on": "extension_enable",
+    "dconf": {
+        "org.gnome.shell.extensions.openbar": {
+            "bwidth": 0.0,
+            "bcolor": [
+                "0.0",
+                "0.0",
+                "0.0"
+            ],
+            "balpha": 0.0,
+            "bordertype": "'solid'",
+            "corner-radius": 24.0,
+            "shadow": true,
+            "margin": "8px",
+            "trigger-reload": true
+        },
+        "org.gnome.desktop.interface": {
+            "enable-animations": true,
+            "gtk-theme": "Adwaita"
+        }
+    },
+    "css": "/* Singularity: VisionOS 2025 */\n#panel { background-color: rgba(20, 20, 20, 0.45) !important; backdrop-filter: blur(40px) saturate(180%); margin: 12px; border-radius: 24px; box-shadow: 0 8px 32px rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.1); } \n.panel-button:hover { background-color: rgba(255,255,255,0.15) !important; transform: scale(1.05); transition: all 0.2s cubic-bezier(0,0,0.2,1); box-shadow: 0 0 15px rgba(0,255,255,0.3); }",
+    "js": "// Singularity HUD\nconsole.log('Singularity v7: Spatial Mode Active');"
+}

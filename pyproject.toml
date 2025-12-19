@@ -1,24 +1,22 @@
 [tool.poetry]
-name = "gnome-material-lab"
-version = "6.5.0"
-description = "Singularity Engine: Advanced GNOME Blueprint Pipeline"
+name = "singularity-engine"
+version = "7.0.0"
+description = "The Singularity: Beyond MacTahoe (Apple 2025)"
 authors = ["Toxic <toxic@local>"]
 readme = "README.md"
 packages = [
-    { include = "lab.py" },
-    { include = "scripts" },
+    { include = "lab", from = "src" }
 ]
 
 [tool.poetry.dependencies]
 python = "^3.10"
-# System dependencies usually provided by global site-packages
-# explicitly listing them for documentation
 PyGObject = "*" 
 dbus-python = "*"
+rich = "*"
+typer = "*"
 
 [tool.poetry.scripts]
-flow = "scripts.flow:main"
-lab = "lab:main"
+flow = "lab.flow:main"
 
 [build-system]
 requires = ["poetry-core"]

@@ -13,7 +13,7 @@ from datetime import datetime
 # ============================================================================
 # 1. CONFIGURATION
 # ============================================================================
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 # Unified Architecture: All JSONs live in 'blueprints'
 ADDONS_DIRS = [ROOT / "blueprints"]
 BOOT_CONFIG_DIR = Path.home() / ".config/tahoe"
@@ -148,6 +148,51 @@ export default class TahoeBoot extends Extension {
     take_portal_screenshot()
 
 # ============================================================================
+# 4. GHOST LAB (NESTED SHELL)
+# ============================================================================
+def ghost_run():
+    """Starts a nested Wayland GNOME Shell"""
+    log("👻 STARTING GHOST LAB...", "🔮")
+    subprocess.run(["dbus-run-session", "--", "gnome-shell", "--nested", "--wayland"], check=False)
+
+def ghost_peek():
+    """Starts nested shell, waits 5s, screenshots, kills it"""
+    log("👻 STARTING GHOST PEEK...", "📸")
+    
+    # 1. Start background process
+    proc = subprocess.Popen(
+        ["dbus-run-session", "--", "gnome-shell", "--nested", "--wayland"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+    )
+    
+    try:
+        log("   Waiting 5s for render...", "⏳")
+        time.sleep(5)
+        
+        # 2. Screenshot
+        ts = datetime.now().strftime('%Y%m%d_%H%M%S')
+        out_path = ROOT / f"ghost_peek_{ts}.png"
+        
+        # Try gnome-screenshot or grim
+        if shutil.which("gnome-screenshot"):
+            subprocess.run(["gnome-screenshot", "-f", str(out_path)], check=False)
+        elif shutil.which("grim"):
+            subprocess.run(["grim", str(out_path)], check=False)
+        else:
+            log("No screenshot tool found.", "❌")
+            
+        if out_path.exists():
+            log(f"Snapshot saved: {out_path.name}", "✅")
+            subprocess.run(["xdg-open", str(out_path)], check=False)
+            
+    finally:
+        # 3. Kill
+        proc.terminate()
+        try: proc.wait(timeout=2)
+        except: proc.kill()
+        log("Ghost Shell Terminated.", "💀")
+
+# ============================================================================
 # 4. BLUEPRINT APPLICATION
 # ============================================================================
 def load_blueprint(name):
@@ -267,6 +312,8 @@ if __name__ == "__main__":
     
     subparsers.add_parser("install-boot")
     subparsers.add_parser("list")
+    subparsers.add_parser("ghost")
+    subparsers.add_parser("peek")
     
     p_apply = subparsers.add_parser("apply")
     p_apply.add_argument("blueprints", nargs="+")
@@ -281,4 +328,6 @@ if __name__ == "__main__":
     elif args.cmd == "list": list_addons()
     elif args.cmd == "apply": apply(args.blueprints, clear=not args.no_clear)
     elif args.cmd == "check": check_conflicts(args.blueprints)
+    elif args.cmd == "ghost": ghost_run()
+    elif args.cmd == "peek": ghost_peek()
     else: parser.print_help()

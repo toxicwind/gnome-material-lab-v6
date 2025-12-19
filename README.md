@@ -1,11 +1,9 @@
-# GNOME Material Lab v6.4 — Singularity Engine
+# Singularity Engine (v7.0)
+> **Apple 2025 Aesthetics on Linux** — Beyond MacTahoe.
 
-> **Status:** Stable (Cycle 017)
-> **Engine:** Unified Blueprint/Addon Architecture
-> **CLI:** `github-search-api` Integrated
+The Singularity Engine is an autonomous pipeline for composing, mixing, and injecting next-generation desktop telemetry and aesthetics. It transcends traditional theming by using an atomic catalog of "blueprints" to synthesize unique environments.
 
-## Overview
-This laboratory provides a deterministic, resilient environment for experimenting with GNOME Shell customization via "Blueprints". The v6.4 iteration introduces the **Singularity Engine**, consolidating all configuration states into a single recursive pipeline.
+**Target**: VisionOS Glass, Floating Geometry, Soft Bezels, Neon Accents.
 
 ## Capabilities
 | Feature | Status | Description |
