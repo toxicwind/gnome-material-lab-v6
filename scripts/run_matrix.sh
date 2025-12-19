@@ -64,8 +64,8 @@ apply_and_verify() {
 }
 
 # Find all JSON blueprints
-# Exclude _* (partials), package.json, and internal files
-BLUES=$(find blueprints addons -type f -name "*.json" ! -name "_*" ! -name "package.json" | sort)
+# Find all JSON blueprints (Flat Catalog)
+BLUES=$(find blueprints -maxdepth 1 -name "*.json" ! -name "_*" ! -name "package.json" | sort)
 
 for b in $BLUES; do
   apply_and_verify "$b"

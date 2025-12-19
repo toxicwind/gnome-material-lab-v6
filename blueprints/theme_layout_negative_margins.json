@@ -1,0 +1,7 @@
+{
+  "id": "theme.layout.negative_margins",
+  "type": "css",
+  "name": "Layout — Negative Margins",
+  "description": "Buttons overlap slightly (-4px)",
+  "css": "#panel .panel-button { margin: 0 -4px; }"
+}

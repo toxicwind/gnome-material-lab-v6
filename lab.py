@@ -155,18 +155,47 @@ def load_blueprint(name):
     p = Path(name)
     if p.exists(): return json.loads(p.read_text())
     
-    # Try searching in blueprint dirs
+    # Try searching in blueprint dirs (Flat)
     for d in ADDONS_DIRS:
         if not d.exists(): continue
-        # Try direct match
+        
+        # 1. Direct path relative to ROOT/blueprints
         p = d / name
         if p.exists(): return json.loads(p.read_text())
-        # Try with .json
+        
+        # 2. Try with .json suffix
         p = d / f"{name}.json"
         if p.exists(): return json.loads(p.read_text())
-    
+
     log(f"Blueprint not found: {name}", "❌")
     return None
+
+def check_conflicts(names):
+    """Scan blueprints for overlapping DConf keys"""
+    print(f"\n🔍 Conflict Analysis: {', '.join(names)}")
+    
+    coverage = {} # key -> list of blueprints defining it
+    
+    for name in names:
+        data = load_blueprint(name)
+        if not data or "dconf" not in data: continue
+        
+        for schema, keys in data["dconf"].items():
+            for key in keys:
+                full_key = f"{schema}/{key}"
+                if full_key not in coverage: coverage[full_key] = []
+                coverage[full_key].append(name)
+    
+    collisions = {k: v for k, v in coverage.items() if len(v) > 1}
+    
+    if collisions:
+        print("\n⚠️  CONFLICTS DETECTED:")
+        for k, v in collisions.items():
+            print(f"  - {k} defined in: {', '.join(v)}")
+        return False
+    else:
+        print("\n✅ No conflicts detected.")
+        return True
 
 def apply(names, clear=True):
     settings = {}
@@ -215,13 +244,14 @@ def apply(names, clear=True):
 # 5. CLI INTERFACE
 # ============================================================================
 def list_addons():
-    log("Available Blueprints:", "📋")
+    log("Atomic Catalog:", "📋")
     for d in ADDONS_DIRS:
         if d.exists():
-            for f in d.glob("*.json"):
+            for f in sorted(d.glob("*.json")):
+                if f.name.startswith("_"): continue
                 try:
                     data = json.loads(f.read_text())
-                    print(f"  {f.stem:<30} — {data.get('name', 'Unknown')}")
+                    print(f"  {f.stem:<40} — {data.get('name', 'Unknown')}")
                 except: pass
 
 if __name__ == "__main__":
@@ -242,9 +272,13 @@ if __name__ == "__main__":
     p_apply.add_argument("blueprints", nargs="+")
     p_apply.add_argument("--no-clear", action="store_true", help="Append instead of overwrite")
     
+    p_check = subparsers.add_parser("check")
+    p_check.add_argument("blueprints", nargs="+")
+    
     args = parser.parse_args()
     
     if args.cmd == "install-boot": install_bootloader()
     elif args.cmd == "list": list_addons()
     elif args.cmd == "apply": apply(args.blueprints, clear=not args.no_clear)
+    elif args.cmd == "check": check_conflicts(args.blueprints)
     else: parser.print_help()
