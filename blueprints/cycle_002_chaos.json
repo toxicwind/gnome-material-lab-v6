@@ -1,0 +1,10 @@
+{
+  "id": "cycle_002_chaos",
+  "type": "css/js",
+  "name": "Cycle 002 — Unstable Hover (Chaos)",
+  "description": "Apply an unstable hover: windows jitter on pointer entry using Clutter eases.",
+  "applies_on": "extension_enable",
+  "version": "0.1",
+  "css": "/* Minimal chaos fallback */\n.window-focused { transition: transform 120ms ease; }",
+  "js": "try { const {Clutter} = imports.gi; function jitter(actor){ try{ actor.ease({'translation-x': 10}, 120, Clutter.AnimationMode.EASE_OUT_QUAD, ()=> actor.ease({'translation-x': 0}, 120, Clutter.AnimationMode.EASE_OUT_QUAD)); }catch(e){} } try{ (global.get_window_actors()||[]).forEach(a=>{ try{ a.connect('enter-event', ()=> jitter(a)); }catch(e){} }); global.display.connect('window-created', (disp, win)=>{ try{ const a = win.get_compositor_private(); if(a) a.connect('enter-event', ()=> jitter(a)); }catch(e){} }); }catch(e){} // append status log via GIO; best-effort\ntry{ const GLib=imports.gi.GLib; const Gio=imports.gi.Gio; const cfg=GLib.get_home_dir()+'/.config/tahoe'; try{ const dir=Gio.File.new_for_path(cfg); dir.make_directory_with_parents(null);}catch(e){} const f=Gio.File.new_for_path(GLib.get_home_dir()+'/.config/tahoe/status.log'); try{ let cur=''; try{ const [ok,bytes]=f.load_contents(null); if(ok && bytes) cur=imports.byteArray.toString(bytes);}catch(e){} const payload={event_source:'blueprint', name:'cycle_002_chaos', timestamp:new Date().toISOString()}; const newc=(cur||'')+JSON.stringify(payload)+'\n'; f.replace_contents(newc,null,false,Gio.FileCreateFlags.NONE,null);}catch(e){} }catch(e){}"
+}

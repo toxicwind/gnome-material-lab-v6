@@ -1,0 +1,32 @@
+[2m2025-12-18T22:56:55.761440Z[0m [32m INFO[0m [2mgh_search_core[0m[2m:[0m Disk cache initialized
+[2m2025-12-18T22:56:55.762128Z[0m [32m INFO[0m [1mgithub_search[0m[1m{[0m[3mrequest[0m[2m=[0mSearchRequest { query: "gnome shell file write output stream language:javascript", categories: [Repositories, Code, Issues, Users], per_page: 3, raw: false } [3mquery[0m[2m=[0mgnome shell file write output stream language:javascript[1m}[0m[2m:[0m [2mhb-gh-search[0m[2m:[0m Executing code search with enhanced query [3moriginal[0m[2m=[0mgnome shell file write output stream language:javascript [3mapi_query[0m[2m=[0mgnome shell file write output stream language:javascript
+1. 🐛 #1736: GTK4 & LibAdwaita Migration (12.51)
+   https://github.com/GSConnect/gnome-shell-extension-gsconnect/issues/1736
+   open by Doomsdayrs
+   ### Describe your request  GSConnect is out of sync with the rest of the GNOME ecosystem.  There i
+
+2. 🐛 #179: Emit multiple data chunks from output Streams (was: Proper streaming) (8.60)
+   https://github.com/lovell/sharp/issues/179
+   open by LinusU
+   It would be very cool if `sharp` could support proper streaming. As it is now, it will always emit e
+
+3. 🐛 #41: enabling extension causes gnome-shell to crash (shell versions 44.x) (8.25)
+   https://github.com/khimaros/smart-auto-move/issues/41
+   open by gnolooo
+   Hi, I'm on Arch Linux, Gnome 44.1, Wayland. When smart auto move is used by an application, the who
+
+4. 📄 linuxmint/cinnamon-spices-applets :: disk-read-and-write-speed@cardsurf/files/disk-read-and-write-speed@cardsurf/shellUtils.js (3.02)
+   https://github.com/linuxmint/cinnamon-spices-applets/blob/09818e98856b3d367c63d4330150147a54ea56d5/disk-read-and-write-speed@cardsurf/files/disk-read-and-write-speed@cardsurf/shellUtils.js
+   shellUtils.js
+    const GLib = imports.gi.GLib; const Gio = imports.gi.Gio; const Lang = imports.lang;  let Compatibi
+
+5. 📄 NyarchLinux/NyarchLinux :: Gnome/etc/skel/.local/share/gnome-shell/extensions/gsconnect@andyholmes.github.io/preferences/service.js (3.02)
+   https://github.com/NyarchLinux/NyarchLinux/blob/0b44c8dc302668a0caf6779a472518e8152a3cf3/Gnome/etc/skel/.local/share/gnome-shell/extensions/gsconnect@andyholmes.github.io/preferences/service.js
+   service.js
+   // SPDX-FileCopyrightText: GSConnect Developers https://github.com/GSConnect // // SPDX-License-Iden
+
+6. 📄 farre/midas :: modules/utils/utils.js (2.02)
+   https://github.com/farre/midas/blob/8415da818eb8d3de586bc687901032e71c790d9f/modules/utils/utils.js
+   utils.js
+   // @ts-check "use strict";  const { exec, spawn: _spawn } = require("child_process"); const vscode =
+

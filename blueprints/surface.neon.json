@@ -1,0 +1,17 @@
+{
+  "id": "surface.neon",
+  "type": "dconf",
+  "name": "Surface — Neon Synth",
+  "description": "Deep purple to cyber blue gradient",
+  "applies_on": "startup",
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "bgcolor": [0.1, 0.0, 0.2],
+      "bgalpha": 0.9,
+      "bgcolor2": [0.0, 0.2, 0.4],
+      "bgalpha2": 0.9,
+      "gradient": true,
+      "gradient-direction": "horizontal"
+    }
+  }
+}

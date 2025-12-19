@@ -1,367 +1,250 @@
 #!/usr/bin/env python3
 """
-GNOME Material Lab v6.3 — Bootloader CLI
-Simplified architecture: 3-phase lifecycle
-  1. dconf startup → immediately applied via gsettings
-  2. Extension enable → CSS/JS cached, extension auto-loads
-  3. On login → Everything persists, user sees theme
+GNOME MATERIAL LAB v6.4 — SINGULARITY ENGINE
+- Native Portal Screenshot (Wayland Fix)
+- ESM Bootloader Bridge (GNOME 45+ Fix)
+- Blueprints/Addons Unified Architecture
+- JSON-First Logging
 """
-
-import sys
-import json
-import subprocess
-import shutil
+import sys, json, subprocess, shutil, os, argparse, time, glob
 from pathlib import Path
 from datetime import datetime
 
-# === CONSTANTS ===
+# ============================================================================
+# 1. CONFIGURATION
+# ============================================================================
 ROOT = Path(__file__).resolve().parent
-ADDONS_DIR = ROOT / "addons"
-CONFIG_DIR = Path.home() / ".config/tahoe"
+# Unified Architecture: All JSONs live in 'blueprints'
+ADDONS_DIRS = [ROOT / "blueprints"]
+BOOT_CONFIG_DIR = Path.home() / ".config/tahoe"
+BOOT_JS_PATH = BOOT_CONFIG_DIR / "boot.js"
+LIVE_CSS = BOOT_CONFIG_DIR / "live.css"
+STATUS_LOG = BOOT_CONFIG_DIR / "status.log"
 EXT_DIR = Path.home() / ".local/share/gnome-shell/extensions"
 BOOT_UUID = "tahoe-boot@material-lab"
-EXT_PATH = EXT_DIR / BOOT_UUID
-BOOT_JS = CONFIG_DIR / "boot.js"
-LIVE_CSS = CONFIG_DIR / "live.css"
-MANIFEST = ADDONS_DIR / "_manifest.json"
-LOG_DIR = Path.home() / ".local/share/do_root_logs"
 
+def log(msg, icon="•"): print(f"{icon} {msg}")
 
-def log(msg, icon="•"):
-    """Simple logging"""
-    print(f"{icon} {msg}")
-
-
-def log_file(msg):
-    """Log to file"""
-    LOG_DIR.mkdir(parents=True, exist_ok=True)
-    with open(LOG_DIR / "lab.log", "a") as f:
-        f.write(f"[{datetime.now()}] {msg}\n")
-
-
-def load_addon(addon_file):
-    """Load addon JSON"""
+def ensure_deps():
+    """Ensure python dbus/gobject are installed (System Level)"""
     try:
-        return json.loads(Path(addon_file).read_text())
-    except json.JSONDecodeError as e:
-        log(f"❌ Invalid JSON in {addon_file}: {e}", "❌")
-        return None
-    except FileNotFoundError:
-        log(f"❌ Addon not found: {addon_file}", "❌")
-        return None
+        import dbus
+        from gi.repository import GLib
+    except ImportError:
+        log("Missing python-dbus/gobject. Installing...", "🔧")
+        # Call do_root to install system deps (best-effort)
+        subprocess.run(["./do_root", "dnf", "install", "-y", "python3-dbus", "python3-gobject"], check=False)
+        subprocess.run(["./do_root", "apt", "install", "-y", "python3-dbus", "python3-gi"], check=False)
 
-
-def validate_addon(addon):
-    """Check addon structure"""
-    required = ["id", "type", "name", "applies_on"]
-    for field in required:
-        if field not in addon:
-            log(f"⚠️  Addon missing '{field}' field", "⚠️")
-            return False
-    return True
-
-
-def apply_dconf(addon):
-    """Phase 1: Apply dconf settings (immediate, survives logout/login)"""
-    if "dconf" not in addon:
+# ============================================================================
+# 2. SCREENSHOTS (WAYLAND NATIVE)
+# ============================================================================
+def take_portal_screenshot():
+    """Takes a screenshot using the XDG Desktop Portal (Wayland safe)"""
+    ensure_deps()
+    try:
+        import dbus, dbus.mainloop.glib
+        from gi.repository import GLib
+    except ImportError:
+        log("Screenshot deps failed to load.", "❌")
         return
 
-    for schema, settings in addon["dconf"].items():
-        for key, val in settings.items():
-            # Format value
-            if isinstance(val, bool):
-                val_str = str(val).lower()
-            elif isinstance(val, str) and not (val.startswith("[") or val.startswith("'")):
-                val_str = f"'{val}'"
-            else:
-                val_str = str(val)
+    ts = datetime.now().strftime('%Y%m%d_%H%M%S')
+    target = ROOT / "snapshots" / f"ghost_{ts}.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    
+    log("📸 Requesting Portal Screenshot...", "👻")
 
+    def handler(response, result):
+        if response == 0 and "uri" in result:
+            uri = result["uri"].replace("file://", "")
             try:
-                subprocess.run(
-                    ["gsettings", "set", schema, key, val_str],
-                    check=True,
-                    capture_output=True,
-                    timeout=5
-                )
-                log(f"✓ dconf: {schema}/{key} = {val_str}", "⚙️")
-            except subprocess.CalledProcessError as e:
-                log(f"❌ dconf failed: {schema}/{key}", "❌")
-                log_file(f"dconf error: {schema}/{key} - {e}")
-
-
-def cache_css(addon):
-    """Phase 2: Cache CSS to live.css (loaded by extension on enable)"""
-    if "css" not in addon:
-        return
-
-    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-    css_content = f"/* {addon.get('name', 'addon')} */\n{addon['css']}\n"
+                # Copy from portal cache to our snapshots dir
+                shutil.copy(uri, target)
+                os.chmod(target, 0o644)
+                log(f"Saved: {target.name}", "✅")
+            except Exception as e: log(f"Copy failed: {e}", "❌")
+        else:
+            log(f"Portal denied request: {response}", "⚠️")
+        loop.quit()
 
     try:
-        with open(LIVE_CSS, "a") as f:
-            f.write(css_content)
-        log(f"✓ Cached CSS from {addon['id']}", "🎨")
-    except IOError as e:
-        log(f"❌ CSS cache failed: {e}", "❌")
-        log_file(f"css cache error: {e}")
+        dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
+        bus = dbus.SessionBus()
+        token = f"tahoe_{ts}"
+        sender = bus.get_connection().get_unique_name()[1:].replace(".", "_")
+        path = f"/org/freedesktop/portal/desktop/request/{sender}/{token}"
+        
+        bus.add_signal_receiver(handler, dbus_interface="org.freedesktop.portal.Request", path=path)
+        
+        bus.get_object("org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop") \
+           .Screenshot("", {"handle_token": token, "interactive": False}, dbus_interface="org.freedesktop.portal.Screenshot")
+        
+        loop = GLib.MainLoop()
+        # Timeout after 10 seconds to avoid hanging if portal is broken or compositor lag
+        def _timeout():
+            loop.quit()
+            return False
+        GLib.timeout_add_seconds(10, _timeout)
+        loop.run()
+    except Exception as e:
+        log(f"DBus Screenshot Error: {e}", "⚠️")
 
-
-def cache_js(addon):
-    """Phase 2: Cache JS to boot.js (executed by extension on enable)"""
-    if "js" not in addon:
-        return
-
-    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-    js_content = f"// {addon.get('name', 'addon')}\n{addon['js']}\n"
-
-    try:
-        boot_path = CONFIG_DIR / "boot.js"
-        with open(boot_path, "a") as f:
-            f.write(js_content)
-        log(f"✓ Cached JS from {addon['id']}", "⚡")
-    except IOError as e:
-        log(f"❌ JS cache failed: {e}", "❌")
-        log_file(f"js cache error: {e}")
-
-
+# ============================================================================
+# 3. BOOTLOADER (ESM BRIDGE)
+# ============================================================================
 def install_bootloader():
-    """Phase 2: Install ESM extension (auto-enables on login)"""
-    log("Installing bootloader extension...", "💾")
-
-    if EXT_PATH.exists():
-        shutil.rmtree(EXT_PATH)
-    EXT_PATH.mkdir(parents=True, exist_ok=True)
-
-    # metadata.json
-    metadata = {
-        "name": "Tahoe Bootloader",
-        "description": "Material Lab Theme Engine",
-        "uuid": BOOT_UUID,
-        "shell-version": ["45", "46", "47", "48", "49", "50"],
-        "version": 20251218
-    }
-    (EXT_PATH / "metadata.json").write_text(json.dumps(metadata, indent=2))
-
-    # extension.js — ESM with proper boot.js loader
-    extension_js = '''import GLib from 'gi://GLib';
+    """Installs the GNOME 45+ Compatible Extension"""
+    log("Installing Bootloader (User Mode)...", "💾")
+    ext_path = EXT_DIR / BOOT_UUID
+    if ext_path.exists(): shutil.rmtree(ext_path)
+    ext_path.mkdir(parents=True, exist_ok=True)
+    
+    # Metadata for GNOME 45-50
+    (ext_path / "metadata.json").write_text(json.dumps({
+        "name": "Tahoe Bootloader", "description": "Material Lab Persistence",
+        "uuid": BOOT_UUID, "shell-version": ["45","46","47","48","49","50"], "version": 2025
+    }, indent=2))
+    
+    # ESM Bridge: Injects 'Main' into the payload scope
+    (ext_path / "extension.js").write_text("""
 import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-export default class TahoeBootExtension extends Extension {
+export default class TahoeBoot extends Extension {
     enable() {
         try {
-            const bootPath = GLib.get_home_dir() + '/.config/tahoe/boot.js';
-            const file = Gio.File.new_for_path(bootPath);
-            
-            if (!file.query_exists(null)) {
-                console.log('[Tahoe] No boot.js, skipping');
-                return;
-            }
-            
-            // Load boot.js content
-            const [ok, bytes] = file.load_contents(null);
-            if (!ok) {
-                console.error('[Tahoe] Failed to load boot.js');
-                return;
-            }
-            
-            const decoder = new TextDecoder();
-            const code = decoder.decode(bytes);
-            
-            // Execute boot payload with 300ms delay (let theme context initialize)
-            GLib.timeout_add(GLib.PRIORITY_DEFAULT, 300, () => {
-                try {
-                    const fn = new Function(code);
-                    fn();
-                    console.log('[Tahoe] Bootloader ready');
-                } catch(e) {
-                    console.error('[Tahoe] Boot execution error:', e);
-                }
-                return GLib.SOURCE_REMOVE;
-            });
-            
-        } catch(e) {
-            console.error('[Tahoe] Extension error:', e);
+            const p = GLib.get_home_dir() + '/.config/tahoe/boot.js';
+            const f = Gio.File.new_for_path(p);
+            const [, bytes] = f.load_contents(null);
+            const js = (typeof TextDecoder !== 'undefined')
+                ? new TextDecoder('utf-8').decode(bytes)
+                : imports.byteArray.toString(bytes);
+
+            new Function('Main', js)(Main);
+            console.log('[Tahoe] boot.js executed');
+        } catch (e) {
+            console.error('[Tahoe] Error executing boot.js:', e);
         }
     }
-    
-    disable() {
-        // Clean disconnect
-    }
+    disable() {}
 }
-'''
-    (EXT_PATH / "extension.js").write_text(extension_js)
-    log(f"✓ Extension installed at {EXT_PATH}", "✓")
-
+""")
+    
     # Enable extension
     try:
-        subprocess.run(
-            ["gdbus", "call", "--session",
-             "--dest", "org.gnome.Shell",
-             "--object-path", "/org/gnome/Shell",
-             "--method", "org.gnome.Shell.Extensions.Enable",
-             f'"{BOOT_UUID}"'],
-            capture_output=True,
-            timeout=3,
-            check=False
-        )
-        log("✓ Extension enabled", "✓")
-    except Exception as e:
-        log(f"⚠️  Extension enable warning (may need to reload shell): {e}", "⚠️")
+        subprocess.run(["gnome-extensions", "enable", BOOT_UUID], check=False)
+        log("Bootloader Active", "✓")
+    except FileNotFoundError:
+        log("gnome-extensions CLI not found (skipping enable)", "⚠️")
+    
+    # Initialize config dir
+    BOOT_CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    if not BOOT_JS_PATH.exists():
+        BOOT_JS_PATH.write_text("// Boot Payload\n(function(Main){ log('[Tahoe] Init'); })(Main);")
+    
+    take_portal_screenshot()
 
+# ============================================================================
+# 4. BLUEPRINT APPLICATION
+# ============================================================================
+def load_blueprint(name):
+    # Try exact path
+    p = Path(name)
+    if p.exists(): return json.loads(p.read_text())
+    
+    # Try searching in blueprint dirs
+    for d in ADDONS_DIRS:
+        if not d.exists(): continue
+        # Try direct match
+        p = d / name
+        if p.exists(): return json.loads(p.read_text())
+        # Try with .json
+        p = d / f"{name}.json"
+        if p.exists(): return json.loads(p.read_text())
+    
+    log(f"Blueprint not found: {name}", "❌")
+    return None
 
-def clear_caches():
-    """Clear CSS/JS caches before re-applying"""
-    if LIVE_CSS.exists():
-        LIVE_CSS.unlink()
-    boot_path = CONFIG_DIR / "boot.js"
-    if boot_path.exists():
-        boot_path.unlink()
-    log("Cleared caches", "🗑️")
+def apply(names, clear=True):
+    settings = {}
+    
+    # 1. Load Blueprints
+    for name in names:
+        data = load_blueprint(name)
+        if data:
+            log(f"Loaded: {data.get('name', name)}", "📦")
+            settings.update(data)
 
+    if not settings: return log("No valid blueprints loaded.", "❌")
 
-def check_conflicts(addons):
-    """Validate addon compatibility"""
-    try:
-        manifest = json.loads(MANIFEST.read_text())
-    except:
-        return True  # No manifest, skip validation
+    # 2. Apply dconf (User Context)
+    if "dconf" in settings:
+        log("Applying dconf settings...", "⚙️")
+        for s, k in settings["dconf"].items():
+            for key, val in k.items():
+                v = f"'{val}'" if isinstance(val, str) else str(val).lower() if isinstance(val, bool) else str(val)
+                subprocess.run(["gsettings", "set", s, key, v], check=False)
 
-    addon_ids = [a.get("id") for a in addons if a]
-    conflicts = manifest.get("conflict_matrix", {})
+    # 3. Persist CSS/JS
+    BOOT_CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    
+    if "css" in settings:
+        mode = "w" if clear else "a"
+        with open(LIVE_CSS, mode) as f: f.write(settings["css"] + "\n")
+        log(f"CSS Updated ({len(settings['css'])} bytes)", "🎨")
 
-    for addon_id in addon_ids:
-        for conflict_id in conflicts.get(addon_id, []):
-            if conflict_id in addon_ids:
-                log(f"⚠️  CONFLICT DETECTED: {addon_id} conflicts with {conflict_id}", "⚠️")
-                log("    Applying both may cause unexpected behavior", "⚠️")
+    if "js" in settings:
+        mode = "w" if clear else "a"
+        js_payload = f"// Payload\n(function(Main){{ {settings['js']} }})(Main);\n"
+        with open(BOOT_JS_PATH, mode) as f: f.write(js_payload)
+        log("JS Payload Updated", "⚡")
 
-    return True
+    # 4. Status Log
+    log_entry = {
+        "timestamp": datetime.now().isoformat(),
+        "event": "apply",
+        "blueprints": names
+    }
+    with open(STATUS_LOG, "a") as f:
+        f.write(json.dumps(log_entry) + "\n")
 
-
-def apply_addons(*addon_files, clear=True):
-    """Main apply function: all 3 phases at once"""
-    if not addon_files:
-        log("No addons specified", "⚠️")
-        return
-
-    addons = []
-    for addon_file in addon_files:
-        addon = load_addon(addon_file)
-        if addon and validate_addon(addon):
-            addons.append(addon)
-            log(f"Loaded: {addon.get('name', addon_file)}", "📦")
-
-    if not addons:
-        log("❌ No valid addons to apply", "❌")
-        return
-
-    # Check conflicts before applying
-    check_conflicts(addons)
-
-    # Clear old caches if requested
-    if clear:
-        clear_caches()
-
-    # Phase 1: Apply dconf settings (immediate)
-    log("Phase 1: Applying dconf settings...", "⚙️")
-    for addon in addons:
-        apply_dconf(addon)
-
-    # Phase 2: Cache CSS/JS + install extension
-    log("Phase 2: Caching CSS/JS and installing bootloader...", "💾")
-    for addon in addons:
-        cache_css(addon)
-        cache_js(addon)
-
-    install_bootloader()
-
-    # Done
-    log("✅ All addons applied! Changes persist on next login.", "✅")
-    log_file(f"Applied {len(addons)} addons: {', '.join([a.get('id') for a in addons])}")
-
-
+# ============================================================================
+# 5. CLI INTERFACE
+# ============================================================================
 def list_addons():
-    """List available addons"""
-    addons = sorted([f for f in ADDONS_DIR.glob("*.json") if f.name != "_manifest.json"])
-    log(f"Available addons ({len(addons)}):", "📋")
-    for addon_file in addons:
-        addon = load_addon(str(addon_file))
-        if addon:
-            print(f"  {addon.get('id', '?'):30} — {addon.get('name', '?')}")
-
-
-def show_manifest():
-    """Display recommended stacks from manifest"""
-    try:
-        manifest = json.loads(MANIFEST.read_text())
-    except:
-        log("❌ Manifest not found", "❌")
-        return
-
-    log("Recommended addon stacks:", "📚")
-    for stack in manifest.get("recommended_stacks", []):
-        print(f"\n  {stack['name']}")
-        print(f"    {stack['description']}")
-        print(f"    addons: {', '.join(stack['addons'])}")
-
-
-def main():
-    """CLI interface"""
-    import argparse
-
-    parser = argparse.ArgumentParser(
-        description="GNOME Material Lab v6.3 — Apply theme addons",
-        prog="./lab.py"
-    )
-
-    parser.add_argument(
-        "command",
-        choices=["apply", "install-boot", "list", "stacks"],
-        help="Command to run"
-    )
-
-    parser.add_argument(
-        "addons",
-        nargs="*",
-        help="Addon JSON files to apply (for 'apply' command)"
-    )
-
-    parser.add_argument(
-        "--clear",
-        action="store_true",
-        default=True,
-        help="Clear CSS/JS caches before applying (default: True)"
-    )
-
-    parser.add_argument(
-        "--no-clear",
-        action="store_true",
-        help="Append to existing caches instead of clearing"
-    )
-
-    args = parser.parse_args()
-
-    if args.command == "apply":
-        if not args.addons:
-            log("❌ Specify addon files to apply", "❌")
-            sys.exit(1)
-        apply_addons(*args.addons, clear=not args.no_clear)
-
-    elif args.command == "install-boot":
-        log("Installing bootloader only (no addons)...", "💾")
-        CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-        install_bootloader()
-
-    elif args.command == "list":
-        list_addons()
-
-    elif args.command == "stacks":
-        show_manifest()
-
-    else:
-        parser.print_help()
-
+    log("Available Blueprints:", "📋")
+    for d in ADDONS_DIRS:
+        if d.exists():
+            for f in d.glob("*.json"):
+                try:
+                    data = json.loads(f.read_text())
+                    print(f"  {f.stem:<30} — {data.get('name', 'Unknown')}")
+                except: pass
 
 if __name__ == "__main__":
-    main()
+    # Refuse to run as root. lab.py must be run as the unprivileged user so
+    # $HOME, gsettings, and the portal session are correct. do_root is the
+    # privileged helper that should be used to perform privileged actions.
+    if hasattr(os, "geteuid") and os.geteuid() == 0:
+        log("Refusing to run as root. Run as 'toxic' so $HOME, portal, and gsettings are correct.", "❌")
+        sys.exit(2)
+
+    parser = argparse.ArgumentParser(description="GNOME Material Lab v6.4")
+    subparsers = parser.add_subparsers(dest="cmd")
+    
+    subparsers.add_parser("install-boot")
+    subparsers.add_parser("list")
+    
+    p_apply = subparsers.add_parser("apply")
+    p_apply.add_argument("blueprints", nargs="+")
+    p_apply.add_argument("--no-clear", action="store_true", help="Append instead of overwrite")
+    
+    args = parser.parse_args()
+    
+    if args.cmd == "install-boot": install_bootloader()
+    elif args.cmd == "list": list_addons()
+    elif args.cmd == "apply": apply(args.blueprints, clear=not args.no_clear)
+    else: parser.print_help()

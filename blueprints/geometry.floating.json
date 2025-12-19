@@ -1,0 +1,14 @@
+{
+  "id": "geometry.floating",
+  "type": "dconf",
+  "name": "Geometry \u2014 Floating",
+  "description": "Detached from screen edges, high clearance",
+  "applies_on": "startup",
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "height": 44.0,
+      "vpad": 5.0,
+      "margin": 12.0
+    }
+  }
+}

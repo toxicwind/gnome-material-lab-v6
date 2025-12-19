@@ -1,0 +1,9 @@
+{
+  "id": "theme.hyper_minimal",
+  "type": "css",
+  "name": "Theme — Hyper Minimal",
+  "description": "Hides unnecessary indicators, flatten buttons",
+  "applies_on": "extension_enable",
+  "requires": ["tahoe-boot@material-lab"],
+  "css": ".panel-button { box-shadow: none !important; background-color: transparent !important; } .panel-button:hover { background-color: rgba(255,255,255,0.1) !important; }"
+}

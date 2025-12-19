@@ -1,0 +1,18 @@
+{
+  "id": "surface.void",
+  "type": "dconf",
+  "name": "Surface \u2014 Void",
+  "description": "Pure opacity, absolute black",
+  "applies_on": "startup",
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "bgcolor": [
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "bgalpha": 1.0,
+      "gradient": false
+    }
+  }
+}

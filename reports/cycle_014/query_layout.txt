@@ -1,0 +1,32 @@
+[2m2025-12-18T23:00:02.258888Z[0m [32m INFO[0m [2mgh_search_core[0m[2m:[0m Disk cache initialized
+[2m2025-12-18T23:00:02.259002Z[0m [32m INFO[0m [1mgithub_search[0m[1m{[0m[3mrequest[0m[2m=[0mSearchRequest { query: "gnome shell Main.layoutManager connect language:javascript", categories: [Repositories, Code, Issues, Users], per_page: 3, raw: false } [3mquery[0m[2m=[0mgnome shell Main.layoutManager connect language:javascript[1m}[0m[2m:[0m [2mhb-gh-search[0m[2m:[0m Executing code search with enhanced query [3moriginal[0m[2m=[0mgnome shell Main.layoutManager connect language:javascript [3mapi_query[0m[2m=[0mgnome shell Main.layoutManager connect language:javascript
+1. 🐛 #127: Error: No property orientation on StBoxLayout (8.84)
+   https://github.com/icedman/search-light/issues/127
+   open by bikund2017
+   An error has occurred in this extension. This could cause issues elsewhere in the system. It is reco
+
+2. 🐛 #14: Make overview brightness independent (5.28)
+   https://github.com/aunetx/blur-my-shell/issues/14
+   closed by andrewaclear
+   I think we should be able to change the overview brightness, when I remove the dark overview it look
+
+3. 📄 Petexy/Linexin :: airootfs/usr/share/gnome-shell/extensions/arcmenu@arcmenu.com/menuButton.js (4.02)
+   https://github.com/Petexy/Linexin/blob/ea1035bdbd72454f3182bc64a1f71e283f48a7d9/airootfs/usr/share/gnome-shell/extensions/arcmenu@arcmenu.com/menuButton.js
+   menuButton.js
+   import Clutter from 'gi://Clutter'; import GLib from 'gi://GLib'; import GObject from 'gi://GObject'
+
+4. 📄 rvaiya/keyd :: data/gnome-extension-45/extension.js (3.02)
+   https://github.com/rvaiya/keyd/blob/30434c9382a24995e12d6c3f630cb28c48acdf66/data/gnome-extension-45/extension.js
+   extension.js
+   import * as Main from 'resource:///org/gnome/shell/ui/main.js'; import GLib from 'gi://GLib'; import
+
+5. 📄 neuromorph/openbar :: patches/extension_startupReload.js (2.52)
+   https://github.com/neuromorph/openbar/blob/01fb24217e0cf165cf26b328abd9a6629630c862/patches/extension_startupReload.js
+   extension_startupReload.js
+   /* extension.js  *  * This program is free software: you can redistribute it and/or modify  * it und
+
+6. 🐛 #697: An incorrect monitor is chosen for the top panel blur at session start (1.02)
+   https://github.com/aunetx/blur-my-shell/issues/697
+   open by 5h4d307
+   Gnome Shell version: 45.5 Extension version: 58 (67 most likely affected too) Setup: 1080p laptop 
+

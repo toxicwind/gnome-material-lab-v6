@@ -1,0 +1,9 @@
+{
+  "id": "runtime.monitor",
+  "type": "js",
+  "name": "Runtime — State Monitor",
+  "description": "Logs interface events to status.log",
+  "applies_on": "extension_enable_once",
+  "requires": ["tahoe-boot@material-lab"],
+  "js": "global.stage.connect('captured-event', (a, event) => { if(event.type() == 3) { log('[PrismaticOS] KeyPress Detected'); } });"
+}

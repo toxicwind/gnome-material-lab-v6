@@ -1,0 +1,21 @@
+{
+  "id": "bezel.cyber",
+  "type": "dconf",
+  "name": "Bezel \u2014 Cyber",
+  "description": "Hard neon outline, 2px",
+  "applies_on": "startup",
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "bwidth": 2.0,
+      "bcolor": [
+        "0.0",
+        "1.0",
+        "1.0"
+      ],
+      "balpha": 1.0,
+      "bordertype": "'solid'",
+      "corner-radius": 0.0,
+      "shadow": true
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{"test":"Invalid JSON","status":"PASS","notes":"Graceful crash/exit on bad JSON","timestamp":"2025-12-18T15:59:31-07:00"}
+{"test":"Recreate Config","status":"PASS","notes":"Directory recreated","timestamp":"2025-12-18T15:59:31-07:00"}
+{"test":"Restore Payload","status":"PASS","notes":"boot.js matched restored/updated","timestamp":"2025-12-18T15:59:32-07:00"}
+{"test":"RO Payload","status":"PASS","notes":"Refused to overwrite RO file (Expected PermissionError)","timestamp":"2025-12-18T15:59:33-07:00"}
+{"test":"Corrupt Log","status":"PASS","notes":"Appended despite garbage","timestamp":"2025-12-18T15:59:33-07:00"}
+{"test":"Restore CSS","status":"PASS","notes":"live.css recreated","timestamp":"2025-12-18T15:59:34-07:00"}
+{"test":"RO Log","status":"PASS","notes":"Refused to write RO log","timestamp":"2025-12-18T15:59:34-07:00"}
+{"test":"RO CSS","status":"PASS","notes":"Refused to write RO CSS","timestamp":"2025-12-18T15:59:35-07:00"}
+{"test":"Invalid CSS","status":"PASS","notes":"Wrote invalid CSS (Passthrough)","timestamp":"2025-12-18T15:59:35-07:00"}
+{"test":"Invalid JS","status":"PASS","notes":"Wrote invalid JS (Passthrough)","timestamp":"2025-12-18T15:59:36-07:00"}
+{"test":"Blocking File","status":"PASS","notes":"Failed on blocking file (Expected)","timestamp":"2025-12-18T15:59:36-07:00"}
+{"test":"Empty Blueprint","status":"PASS","notes":"Handled empty blueprint gracefully","timestamp":"2025-12-18T15:59:37-07:00"}

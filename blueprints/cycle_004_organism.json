@@ -1,0 +1,10 @@
+{
+  "name": "cycle_004_organism",
+  "description": "Emergent agentic UI: bioluminescent borders and recursive heartbeat telemetry.",
+  "css": "/* Hide panel */\n.panel { display: none !important; }\n/* Bioluminescent Borders */\n.window:focus, .meta-window:focus { outline: none !important; box-shadow: 0 0 6px 2px rgba(0,255,200,0.6); animation: organism-pulse 2.4s infinite; }\n@keyframes organism-pulse { 0% { box-shadow: 0 0 4px rgba(0,255,200,0.2);} 50% { box-shadow: 0 0 28px rgba(0,255,200,1);} 100% { box-shadow: 0 0 4px rgba(0,255,200,0.2);} }",
+  "js": "const { GLib, Gio } = imports.gi;\nfunction writeTelemetry() {\n  try {\n    const home = GLib.get_home_dir();\n    const dir = GLib.build_filenamev([home, '.config', 'tahoe']);\n    GLib.mkdir_with_parents(dir, 0o755);\n    const path = GLib.build_filenamev([dir, 'status.log']);\n    const s = JSON.stringify({event:'organism-pulse', cycle:'004', state:'active'}) + '\\n';\n    GLib.file_set_contents(path, s, null, null);\n  } catch (e) { /* swallow errors to avoid runtime breakage */ }\n}\nlet _source = null;\nfunction init() {}\nfunction enable() {\n  writeTelemetry();\n  // heartbeat every 5 seconds\n  _source = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 5, function() { writeTelemetry(); return true; });\n  // Hook to window-raised to trigger a safe jitter placeholder\n  try {\n    if (global && global.display && global.display.connect) {\n      global.display.connect('window-raised', function() {\n        try { writeTelemetry(); } catch(e) {}\n      });\n    }\n  } catch(e) { }\n}\nfunction disable() {\n  try { if (_source) { GLib.Source.remove(_source); _source = null; } } catch (e) { }\n}\n",
+  "telemetry": {
+    "path": "~/.config/tahoe/status.log",
+    "example_event": {"event":"organism-pulse","cycle":"004","state":"active"}
+  }
+}

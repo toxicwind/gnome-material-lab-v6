@@ -1,0 +1,59 @@
+--- DRIFT SNAPSHOT Thu Dec 18 03:49:17 PM MST 2025 ---
+>>> TAHOE CONFIGS
+total 36
+drwxr-xr-x 1 toxic toxic   50 Dec 18 13:26 .
+drwx------ 1 toxic toxic 3432 Dec 18 15:19 ..
+-rw-r--r-- 1 toxic toxic  711 Dec 18 15:31 boot.js
+-rw-r--r-- 1 toxic toxic  107 Dec 18 15:31 live.css
+-rw-r--r-- 1 toxic toxic 7856 Dec 18 15:31 status.log
+1f5b150de8314489471edcd8a877e18319e98d331c786164088edaf5a0bab82d  /home/toxic/.config/tahoe/boot.js
+9da7a3e3d28ff63d29681d12fb1e046ffe7049dfb2f8f6ff5c42a172133f13a2  /home/toxic/.config/tahoe/live.css
+32347c93860800a9f077e2a396412a8290cf7e99b29aabb0eb9d8155c0cec338  /home/toxic/.config/tahoe/status.log
+>>> EXTENSIONS
+bluetooth-quick-connect@bjarosze.gmail.com
+caffeine@patapon.info
+gsconnect@andyholmes.github.io
+openbar@neuromorph
+search-light@icedman.github.com
+Vitals@CoreCoding.com
+panel-corners@aunetx
+firefox-pip-always-on-top@rusnakdima.github.com
+tahoe-boot@material-lab
+user-theme@gnome-shell-extensions.gcampax.github.com
+just-perfection-desktop@just-perfection
+dash-to-dock@micxgx.gmail.com
+appindicatorsupport@rgcjonas.gmail.com
+>>> GIT STATUS
+ D addons/README.md
+ M addons/_manifest.json
+ D addons/bezel.minimal.json
+ D addons/bezel.neon.json
+ D addons/bezel.subtle.json
+ D addons/css_comprehensive_rounding.json
+ D addons/geometry.large.json
+ M addons/geometry.standard.json
+ D addons/runtime.core_init.json
+ D addons/surface.horizontal_cool.json
+ M addons/surface.neon.json
+ D addons/surface.vertical_neutral.json
+ D addons/theme.bold_cyan.json
+ D addons/theme.flat_neutral.json
+ D addons/theme.glassmorphism.json
+ D addons/theme.neon_pink_cyan.json
+ D addons/theme.refined.json
+ M lab.py
+?? addons/bezel.cyber.json
+?? addons/bezel.soft.json
+?? addons/bezel.stealth.json
+?? addons/geometry.compact.json
+?? addons/geometry.floating.json
+?? addons/runtime.monitor.json
+?? addons/surface.glass.json
+?? addons/surface.void.json
+?? addons/theme.hyper_minimal.json
+?? addons/theme.prismatic_chaos.json
+?? blueprints/
+?? reports/
+?? scripts/analyze_addons.py
+?? stress_touch_target
+?? tests/

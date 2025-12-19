@@ -1,0 +1,10 @@
+{
+  "git_rev": "3b66ac5f2a5d44e2641a7d1cfe49caa263a51cca",
+  "git_status": " D addons/README.md\n M addons/_manifest.json\n D addons/bezel.minimal.json\n D addons/bezel.neon.json\n D addons/bezel.subtle.json\n D addons/css_comprehensive_rounding.json\n D addons/geometry.large.json\n M addons/geometry.standard.json\n D addons/runtime.core_init.json\n D addons/surface.horizontal_cool.json\n M addons/surface.neon.json\n D addons/surface.vertical_neutral.json\n D addons/theme.bold_cyan.json\n D addons/theme.flat_neutral.json\n D addons/theme.glassmorphism.json\n D addons/theme.neon_pink_cyan.json\n D addons/theme.refined.json\n M lab.py\n?? addons/bezel.cyber.json\n?? addons/bezel.soft.json\n?? addons/bezel.stealth.json\n?? addons/geometry.compact.json\n?? addons/geometry.floating.json\n?? addons/runtime.monitor.json\n?? addons/surface.glass.json\n?? addons/surface.void.json\n?? addons/theme.hyper_minimal.json\n?? addons/theme.prismatic_chaos.json\n?? blueprints/\n?? reports/\n?? scripts/analyze_addons.py\n?? scripts/run_matrix.sh\n?? scripts/run_resilience.sh\n?? stress_touch_target\n?? tests/",
+  "tahoe": {
+    "boot": "d22d6634752a7a26a2a6750510f35af76051bc1844717cc65310500f96ee0c6b",
+    "css": "007b41e67e4f90e077fc02f8fe9010f2fa417a4f2d4e4c03272bb17b66222eb5",
+    "status": "f124e92080ea768f12bb19897d8c842308c35d4805a446581ef9dd0a6dd0ea60"
+  },
+  "extensions": "bluetooth-quick-connect@bjarosze.gmail.com\ncaffeine@patapon.info\ngsconnect@andyholmes.github.io\nopenbar@neuromorph\nsearch-light@icedman.github.com\nVitals@CoreCoding.com\npanel-corners@aunetx\nfirefox-pip-always-on-top@rusnakdima.github.com\ntahoe-boot@material-lab\nuser-theme@gnome-shell-extensions.gcampax.github.com\njust-perfection-desktop@just-perfection\ndash-to-dock@micxgx.gmail.com\nappindicatorsupport@rgcjonas.gmail.com"
+}

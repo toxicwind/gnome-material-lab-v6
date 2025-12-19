@@ -1,0 +1,15 @@
+{
+  "id": "cycle_001_decay",
+  "type": "css/js",
+  "name": "Cycle 001 — Digital Decay",
+  "description": "Blur, contrast, negative margins and a slight rotation to evoke digital decay.",
+  "applies_on": "extension_enable",
+  "version": "0.1",
+  "dconf": {
+    "org.gnome.desktop.interface": {
+      "enable-animations": false
+    }
+  },
+  "css": "/* Digital Decay */\n* { filter: blur(4px) contrast(1.8) !important; transform: rotate(-0.8deg) !important; margin-left: -8px !important; }\n.panel, .dash { opacity: 0.6 !important; }",
+  "js": "// append status via GIO\ntry { const GLib = imports.gi.GLib; const Gio = imports.gi.Gio; const cfg = GLib.get_home_dir() + '/.config/tahoe'; const f = Gio.File.new_for_path(cfg + '/status.log'); try { Gio.File.new_for_path(cfg).make_directory_with_parents(null); } catch(e){} const payload = { event_source: 'blueprint', name: 'cycle_001_decay', timestamp: new Date().toISOString() }; try { let current = ''; try { const [ok, bytes] = f.load_contents(null); if (ok && bytes) current = imports.byteArray.toString(bytes); }catch(e){} const newContent = (current || '') + JSON.stringify(payload) + '\\n'; f.replace_contents(newContent, null, false, Gio.FileCreateFlags.NONE, null); } catch(e){} } catch(e) {}"
+}

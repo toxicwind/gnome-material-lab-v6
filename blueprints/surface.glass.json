@@ -1,0 +1,25 @@
+{
+  "id": "surface.glass",
+  "type": "dconf",
+  "name": "Surface \u2014 Aero Glass",
+  "description": "High transparency with subtle gradient",
+  "applies_on": "startup",
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "bgcolor": [
+        "0.1",
+        "0.1",
+        "0.15"
+      ],
+      "bgalpha": 0.3,
+      "bgcolor2": [
+        "0.2",
+        "0.2",
+        "0.3"
+      ],
+      "bgalpha2": 0.5,
+      "gradient": true,
+      "gradient-direction": "'vertical'"
+    }
+  }
+}

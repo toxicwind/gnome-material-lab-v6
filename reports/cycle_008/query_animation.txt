@@ -1,0 +1,32 @@
+[2m2025-12-18T22:56:38.676895Z[0m [32m INFO[0m [2mgh_search_core[0m[2m:[0m Disk cache initialized
+[2m2025-12-18T22:56:38.684843Z[0m [32m INFO[0m [1mgithub_search[0m[1m{[0m[3mrequest[0m[2m=[0mSearchRequest { query: "gnome shell clutter actor animation transition language:javascript", categories: [Repositories, Code, Issues, Users], per_page: 3, raw: false } [3mquery[0m[2m=[0mgnome shell clutter actor animation transition language:javascript[1m}[0m[2m:[0m [2mhb-gh-search[0m[2m:[0m Executing code search with enhanced query [3moriginal[0m[2m=[0mgnome shell clutter actor animation transition language:javascript [3mapi_query[0m[2m=[0mgnome shell clutter actor animation transition language:javascript
+1. 🐛 #258: Animations are frame-rate dependent (no delta-time) → sluggish & unsynced at low FPS, high CPU usage (10.42)
+   https://github.com/icedman/dash2dock-lite/issues/258
+   closed by xphraze1989
+   First of all: thanks for this extension – the animations really improve the feel of GNOME.  However,
+
+2. 🐛 #2: Windows implementation (vibe-kanban) (7.82)
+   https://github.com/Juanlucasbg/digitalmindextension/pull/2
+   open by Juanlucasbg
+   <?xml version="1.0" encoding="UTF-8"?> <task>   <title>Generate Windows Installation Plan with Task 
+
+3. 🐛 #8: Blur on dock please! (6.10)
+   https://github.com/yozoon/gnome-shell-extension-blyr/issues/8
+   open by Cookie74
+   I want request the blur effect on gnome dock ,like OS X ,when the bar is half transparent. ![image]
+
+4. 📄 lagerspetz/linux-stuff :: gnome/dock@gnome-shell-extensions.gcampax.github.com/extension.js (3.02)
+   https://github.com/lagerspetz/linux-stuff/blob/60c9965cd3cfee9df2e06143d02a889a3f4b121c/gnome/dock@gnome-shell-extensions.gcampax.github.com/extension.js
+   extension.js
+   /* -*- mode: js2; js2-basic-offset: 4; indent-tabs-mode: nil -*- */  const Clutter = imports.gi.Clut
+
+5. 📄 JPcode05/flamingo-shell :: js/ui/animation.js (2.52)
+   https://github.com/JPcode05/flamingo-shell/blob/fdf660635b5f5007a15cddba836ec5b207b5be13/js/ui/animation.js
+   animation.js
+   // -*- mode: js; js-indent-level: 4; indent-tabs-mode: nil -*- /* exported Animation, AnimatedIcon, 
+
+6. 📄 GNOME/gnome-shell :: js/ui/popupMenu.js (1.52)
+   https://github.com/GNOME/gnome-shell/blob/a352e519dbffa2b90b1a6ddd9080b2eb891e224d/js/ui/popupMenu.js
+   popupMenu.js
+   import Atk from 'gi://Atk'; import Clutter from 'gi://Clutter'; import Gio from 'gi://Gio'; import G
+

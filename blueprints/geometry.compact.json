@@ -1,0 +1,14 @@
+{
+  "id": "geometry.compact",
+  "type": "dconf",
+  "name": "Geometry \u2014 Compact",
+  "description": "Minimal vertical footprint, screen-hugging",
+  "applies_on": "startup",
+  "dconf": {
+    "org.gnome.shell.extensions.openbar": {
+      "height": 32.0,
+      "vpad": 0.0,
+      "margin": 0.0
+    }
+  }
+}
