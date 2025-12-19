@@ -1,9 +1,0 @@
-=== Session type ===
-wayland
-=== Current desktop ===
-GNOME
-=== gnome-shell version ===
-GNOME Shell 49.2
-=== Try gsettings toggle (disable/enable user extensions) ===
-=== Retry gnome-extensions info ===
-Extension “tahoe-boot@material-lab” doesn't exist

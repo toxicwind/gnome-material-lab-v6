@@ -1,6 +1,0 @@
-=== Verify final dconf state ===
-38.0
-=== Verify boot.js exists ===
-22 /home/toxic/.config/tahoe/boot.js
-=== Verify live.css exists ===
-0 /home/toxic/.config/tahoe/live.css

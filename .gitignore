@@ -117,4 +117,6 @@ compositor.log
 !/templates/
 !/packs/
 !/library/
-!/lab_state/
+# !/lab_state/ (Removed for cleanup)
+lab_state/
+stress_touch_target

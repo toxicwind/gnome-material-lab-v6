@@ -1,1 +1,0 @@
-2025-12-17T13:10:00-07:00 | PARTIAL_PASS | E,G | Cycle 2: dconf+persist PASS, js_eval PASS, css PASS, extension install PASS, reload/snapshot FAIL | Reduce reload timeout + fix snapshot DBus
