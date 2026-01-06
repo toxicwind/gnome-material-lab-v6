@@ -1,0 +1,10 @@
+#!/bin/bash
+# do_root (NEUTERED)
+# Disables logging/state. Runs command as root.
+
+if [[ $# -eq 0 ]]; then
+  echo "do_root (neutered): no command provided" >&2
+  exit 1
+fi
+
+exec sudo "$@"
